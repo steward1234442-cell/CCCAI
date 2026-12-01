@@ -12,10 +12,11 @@
       --orb-2: rgba(129, 140, 248, 0.20);
       --orb-3: rgba(45, 212, 191, 0.16);
       --orb-4: rgba(244, 114, 182, 0.08);
-      --glass-panel: rgba(15, 23, 42, 0.54);
-      --glass-card: rgba(22, 33, 58, 0.58);
+      --glass-panel: rgba(15, 23, 42, 0.62);
+      --glass-card: rgba(22, 33, 58, 0.66);
       --glass-tile: rgba(255, 255, 255, 0.065);
       --glass-tile-hover: rgba(255, 255, 255, 0.12);
+      --drawer-bg: rgba(10, 15, 28, 0.96);
       --line-subtle: rgba(255, 255, 255, 0.11);
       --line-shine: rgba(255, 255, 255, 0.34);
       --text-hi: #f8fafc;
@@ -40,8 +41,9 @@
       --orb-2: rgba(148, 163, 184, 0.14);
       --orb-3: rgba(203, 213, 225, 0.10);
       --orb-4: rgba(100, 116, 139, 0.08);
-      --glass-panel: rgba(17, 19, 26, 0.62);
-      --glass-card: rgba(26, 30, 40, 0.64);
+      --glass-panel: rgba(17, 19, 26, 0.68);
+      --glass-card: rgba(26, 30, 40, 0.70);
+      --drawer-bg: rgba(11, 13, 18, 0.97);
       --accent: #e2e8f0;
       --accent-2: #94a3b8;
       --accent-glow: rgba(226, 232, 240, 0.22);
@@ -53,8 +55,9 @@
       --orb-2: rgba(56, 189, 248, 0.18);
       --orb-3: rgba(16, 185, 129, 0.18);
       --orb-4: rgba(139, 92, 246, 0.10);
-      --glass-panel: rgba(9, 25, 30, 0.58);
-      --glass-card: rgba(14, 38, 44, 0.60);
+      --glass-panel: rgba(9, 25, 30, 0.65);
+      --glass-card: rgba(14, 38, 44, 0.68);
+      --drawer-bg: rgba(7, 18, 22, 0.97);
       --accent: #2dd4bf;
       --accent-2: #38bdf8;
       --accent-glow: rgba(45, 212, 191, 0.28);
@@ -66,8 +69,9 @@
       --orb-2: rgba(236, 72, 153, 0.15);
       --orb-3: rgba(99, 102, 241, 0.18);
       --orb-4: rgba(56, 189, 248, 0.08);
-      --glass-panel: rgba(22, 14, 36, 0.60);
-      --glass-card: rgba(34, 22, 54, 0.62);
+      --glass-panel: rgba(22, 14, 36, 0.66);
+      --glass-card: rgba(34, 22, 54, 0.68);
+      --drawer-bg: rgba(14, 9, 24, 0.97);
       --accent: #c084fc;
       --accent-2: #f472b6;
       --accent-glow: rgba(192, 132, 252, 0.28);
@@ -79,10 +83,11 @@
       --orb-2: rgba(99, 102, 241, 0.15);
       --orb-3: rgba(20, 184, 166, 0.14);
       --orb-4: rgba(245, 158, 11, 0.08);
-      --glass-panel: rgba(255, 255, 255, 0.64);
-      --glass-card: rgba(255, 255, 255, 0.72);
-      --glass-tile: rgba(255, 255, 255, 0.62);
-      --glass-tile-hover: rgba(255, 255, 255, 0.88);
+      --glass-panel: rgba(255, 255, 255, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.78);
+      --glass-tile: rgba(255, 255, 255, 0.66);
+      --glass-tile-hover: rgba(255, 255, 255, 0.90);
+      --drawer-bg: rgba(244, 247, 251, 0.97);
       --line-subtle: rgba(15, 23, 42, 0.11);
       --line-shine: rgba(255, 255, 255, 0.95);
       --text-hi: #0f172a;
@@ -134,7 +139,6 @@
       position: relative;
     }
 
-    /* Liquid Glass Top Bar */
     .top-bar {
       padding: 13px 16px;
       display: flex;
@@ -212,7 +216,6 @@
       transform: scale(0.95);
     }
 
-    /* Full-Height Viewport */
     .stage {
       flex: 1;
       overflow-y: auto;
@@ -243,7 +246,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Segmented Slide Switcher */
     .seg-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -280,7 +282,6 @@
       box-shadow: 0 6px 18px var(--accent-glow);
     }
 
-    /* Tall Carousel */
     .rail {
       display: flex;
       flex: 1;
@@ -329,7 +330,6 @@
       min-height: 100%;
     }
 
-    /* Liquid Glass Calendar */
     .cal-head {
       display: flex;
       align-items: center;
@@ -463,7 +463,6 @@
       font-size: 13px;
     }
 
-    /* Clock Module */
     .time-hero {
       text-align: center;
       padding: 24px 14px;
@@ -610,7 +609,6 @@
       border: 1px solid var(--line-subtle);
     }
 
-    /* Calculator Module */
     .calc-readout-box {
       background:
         radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.13), transparent 65%),
@@ -695,7 +693,6 @@
       color: var(--text-mid);
     }
 
-    /* Projects & Extra Productivity Tools */
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -782,7 +779,6 @@
       color: var(--text-lo);
     }
 
-    /* Form Controls */
     .ctrl {
       width: 100%;
       padding: 11px 13px;
@@ -805,7 +801,6 @@
       margin-bottom: 6px;
     }
 
-    /* Bottom Dock */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -858,7 +853,6 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
     }
 
-    /* Floating Side Trigger & Drawer */
     .float-side {
       position: fixed;
       right: max(14px, calc(50% - 254px));
@@ -881,7 +875,7 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 5, 12, 0.62);
+      background: rgba(2, 5, 12, 0.72);
       backdrop-filter: var(--tile-blur);
       -webkit-backdrop-filter: var(--tile-blur);
       z-index: 40;
@@ -896,9 +890,9 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: min(384px, 92vw);
+      width: min(384px, 94vw);
       height: 100dvh;
-      background: linear-gradient(165deg, var(--glass-card), var(--glass-panel));
+      background: var(--drawer-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border-left: 1px solid var(--line-shine);
@@ -907,7 +901,8 @@
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
-      padding: 16px;
+      padding: 16px 16px 24px;
+      box-shadow: -14px 0 38px rgba(0, 0, 0, 0.55);
     }
 
     .drawer.open {
@@ -927,7 +922,7 @@
       padding: 12px 14px;
       border-radius: 18px;
       font-size: 13px;
-      line-height: 1.52;
+      line-height: 1.55;
       white-space: pre-wrap;
       border: 1px solid var(--line-subtle);
       border-top-color: var(--line-shine);
@@ -943,10 +938,19 @@
     }
 
     .bubble.bot {
-      background: var(--glass-tile);
+      background: var(--glass-card);
       color: var(--text-hi);
       align-self: flex-start;
       max-width: 92%;
+    }
+
+    .drawer-composer {
+      display: flex;
+      gap: 8px;
+      padding-top: 12px;
+      padding-bottom: 6px;
+      border-top: 1px solid var(--line-subtle);
+      background: var(--drawer-bg);
     }
 
     .pulse-row {
@@ -972,11 +976,10 @@
       40% { transform: scale(1.1); opacity: 1; }
     }
 
-    /* Bottom Sheet Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 5, 12, 0.68);
+      background: rgba(2, 5, 12, 0.72);
       backdrop-filter: var(--tile-blur);
       -webkit-backdrop-filter: var(--tile-blur);
       z-index: 50;
@@ -994,7 +997,7 @@
       max-width: 540px;
       max-height: 90dvh;
       overflow-y: auto;
-      background: linear-gradient(165deg, var(--glass-card), var(--glass-panel));
+      background: var(--drawer-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border-top: 1px solid var(--line-shine);
@@ -1035,7 +1038,7 @@
       top: 78px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
-      background: var(--glass-card);
+      background: var(--drawer-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--line-shine);
@@ -1059,7 +1062,6 @@
 </head>
 <body>
   <div class="device-shell">
-    <!-- Top Header -->
     <header class="top-bar">
       <div class="identity-wrap">
         <div class="avatar-frame">
@@ -1075,9 +1077,7 @@
 
     <div class="hud-toast" id="hudToast"></div>
 
-    <!-- Main Stage -->
     <main class="stage">
-      <!-- UTAMA -->
       <section class="screen-view active" id="viewUtama">
         <div class="seg-bar">
           <button class="seg-btn active" data-s="0" type="button">Calendar</button>
@@ -1086,7 +1086,6 @@
         </div>
 
         <div class="rail" id="rail">
-          <!-- SLIDE 1: CALENDAR -->
           <div class="rail-page">
             <div class="lg-card tall">
               <div>
@@ -1113,7 +1112,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 2: CLOCK -->
           <div class="rail-page">
             <div class="lg-card tall">
               <div>
@@ -1128,7 +1126,6 @@
                   <button class="mode-pill" data-m="fc" type="button">Fokus</button>
                 </div>
 
-                <!-- Stopwatch -->
                 <div id="boxSw">
                   <div class="chrono-num" id="swOut">00:00.0</div>
                   <div class="btn-cluster">
@@ -1139,7 +1136,6 @@
                   <div class="splits-feed" id="swSplits"></div>
                 </div>
 
-                <!-- Timer -->
                 <div id="boxTm" style="display:none;">
                   <div class="preset-strip">
                     <button class="btn btn-mini" data-sec="180" type="button">3m</button>
@@ -1162,7 +1158,6 @@
                   </div>
                 </div>
 
-                <!-- Focus -->
                 <div id="boxFc" style="display:none;">
                   <div class="chrono-num" id="fcOut">25:00</div>
                   <div style="text-align:center; font-size:12px; color:var(--text-mid); margin-bottom:12px;" id="fcHint">
@@ -1182,7 +1177,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 3: CALCULATOR -->
           <div class="rail-page">
             <div class="lg-card tall">
               <div>
@@ -1225,7 +1219,6 @@
         </div>
       </section>
 
-      <!-- PROJEK -->
       <section class="screen-view" id="viewProjek">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <div>
@@ -1240,7 +1233,6 @@
       </section>
     </main>
 
-    <!-- Side Trigger & Drawer -->
     <button class="float-side" id="openDrawerBtn" type="button">✦ ASISTEN</button>
 
     <div class="backdrop" id="drawerBackdrop"></div>
@@ -1248,27 +1240,25 @@
       <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--line-subtle);">
         <div>
           <div style="font-weight:800; font-size:15px;">Asisten</div>
-          <div style="font-size:11px; color:var(--text-lo);" id="drawerStatus">Perencana rencana & catatan</div>
+          <div style="font-size:11px; color:var(--text-lo);" id="drawerStatus">Teman diskusi, ide & rencana</div>
         </div>
         <button class="btn btn-mini" id="closeDrawerBtn" type="button">✕</button>
       </div>
 
       <div class="msg-list" id="msgList"></div>
 
-      <div style="display:flex; gap:7px; padding-top:10px; border-top:1px solid var(--line-subtle);">
-        <input class="ctrl" id="msgInput" type="text" placeholder="Ketik ide atau rencana..." />
+      <div class="drawer-composer">
+        <input class="ctrl" id="msgInput" type="text" placeholder="Sapa, ngobrol, atau minta rencana..." />
         <button class="btn btn-primary btn-mini" id="msgSendBtn" type="button">Kirim</button>
       </div>
     </aside>
 
-    <!-- Bottom Dock -->
     <nav class="bottom-dock">
       <button class="dock-btn active" id="dockUtama" type="button">UTAMA</button>
       <button class="dock-plus" id="dockPlus" type="button" aria-label="Tambah">+</button>
       <button class="dock-btn" id="dockProjek" type="button">PROJEK</button>
     </nav>
 
-    <!-- MODAL: NEW PROJECT -->
     <div class="modal-bg" id="modalNewProj">
       <div class="modal-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1293,7 +1283,6 @@
       </div>
     </div>
 
-    <!-- MODAL: SETTINGS -->
     <div class="modal-bg" id="modalPref">
       <div class="modal-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1301,7 +1290,6 @@
           <button class="btn btn-mini" id="closePref" type="button">✕</button>
         </div>
 
-        <!-- Profil & Liquid Glass -->
         <div class="pref-box">
           <div class="pref-head">Profil & Liquid Glass</div>
           <div style="margin-bottom:10px;">
@@ -1336,7 +1324,6 @@
           </div>
         </div>
 
-        <!-- Setting Calendar -->
         <div class="pref-box">
           <div class="pref-head">Setting Calendar</div>
           <div class="pref-row">
@@ -1360,7 +1347,6 @@
           </div>
         </div>
 
-        <!-- Setting Clock -->
         <div class="pref-box">
           <div class="pref-head">Setting Clock</div>
           <div class="pref-row">
@@ -1388,7 +1374,6 @@
           </div>
         </div>
 
-        <!-- Setting Calculator -->
         <div class="pref-box">
           <div class="pref-head">Setting Calculator</div>
           <div class="pref-row">
@@ -1409,7 +1394,6 @@
           </div>
         </div>
 
-        <!-- Setting Asisten & Data -->
         <div class="pref-box">
           <div class="pref-head">Setting Asisten & Data</div>
           <div class="pref-row">
@@ -1421,15 +1405,15 @@
             </select>
           </div>
           <div class="pref-row">
-            <span>Format jawaban</span>
+            <span>Gaya bahasa</span>
             <select class="ctrl" id="pStyle" style="width:155px;">
-              <option value="langkah">Langkah Terstruktur</option>
-              <option value="padat">Padat & Langsung</option>
+              <option value="ramah">Hangat & Santai</option>
+              <option value="langkah">Terarah & Rapi</option>
             </select>
           </div>
           <div class="pref-row">
             <span>Versi</span>
-            <span style="font-family:var(--font-num); font-size:12px; font-weight:700; color:var(--accent);">v1.3</span>
+            <span style="font-family:var(--font-num); font-size:12px; font-weight:700; color:var(--accent);">v1.4</span>
           </div>
           <div style="display:flex; gap:8px; margin-top:10px;">
             <button class="btn btn-mini" id="exportBtn" type="button" style="flex:1;">Simpan Cadangan</button>
@@ -1441,7 +1425,7 @@
   </div>
 
   <script>
-    const DB_KEY = "cccai_ultra_v13";
+    const DB_KEY = "cccai_ultra_v14";
 
     const DEFAULT_PIC = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
@@ -1477,7 +1461,7 @@
         calcSub: true,
         calcKeep: true,
         delay: 1900,
-        style: "langkah"
+        style: "ramah"
       },
       events: {},
       calcHistory: [],
@@ -1496,7 +1480,7 @@
       chats: [
         {
           from: "bot",
-          text: "Halo. Tuliskan target, rencana, atau ide yang ingin disusun langkahnya."
+          text: "Halo! Senang ngobrol di sini. Mau sekadar menyapa, cerita, atau nyusun rencana hari ini?"
         }
       ]
     };
@@ -1551,7 +1535,6 @@
       document.getElementById("subBanner").textContent = db.pref.subtitle || "Ruang Kerja Pribadi";
     }
 
-    /* Bottom Dock Navigation */
     const viewUtama = document.getElementById("viewUtama");
     const viewProjek = document.getElementById("viewProjek");
     const dockUtama = document.getElementById("dockUtama");
@@ -1569,7 +1552,6 @@
     dockUtama.addEventListener("click", () => openView("utama"));
     dockProjek.addEventListener("click", () => openView("projek"));
 
-    /* 3 Slides */
     const rail = document.getElementById("rail");
     const segBtns = [...document.querySelectorAll(".seg-btn")];
 
@@ -1588,7 +1570,6 @@
       segBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
     });
 
-    /* Calendar */
     const todayObj = new Date();
     let yNow = todayObj.getFullYear();
     let mNow = todayObj.getMonth();
@@ -1710,7 +1691,6 @@
       toast("Agenda tersimpan");
     });
 
-    /* Clock */
     function renderClock() {
       const now = new Date();
       document.getElementById("clockNow").textContent = now.toLocaleTimeString("id-ID", {
@@ -1746,7 +1726,6 @@
       });
     });
 
-    // Stopwatch
     let swElapsed = 0;
     let swJob = null;
     let splits = [];
@@ -1793,7 +1772,6 @@
       document.getElementById("swSplits").innerHTML = "";
     });
 
-    // Timer
     let tmSecs = 300;
     let tmJob = null;
 
@@ -1866,7 +1844,6 @@
       syncTmInputs();
     });
 
-    // Focus Session
     let fcLeft = (Number(db.pref.focusLen) || 25) * 60;
     let fcJob = null;
 
@@ -1910,7 +1887,6 @@
       document.getElementById("fcHint").textContent = "Mode kerja terfokus siap dimulai";
     });
 
-    /* Calculator */
     let expr = "";
     let mainVal = "0";
 
@@ -1980,7 +1956,6 @@
       b.addEventListener("click", () => pressKey(b.dataset.k));
     });
 
-    /* Projects */
     const modalNewProj = document.getElementById("modalNewProj");
 
     function openNewProj() {
@@ -2127,7 +2102,7 @@
       });
     }
 
-    /* Drawer Assistant with Deliberate Thinking Pause */
+    /* Drawer Assistant with Warm Tone & Context Awareness */
     const drawer = document.getElementById("drawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     let busyReply = false;
@@ -2148,7 +2123,7 @@
       if (thinking) {
         out.push(`
           <div class="bubble bot">
-            <div style="font-size:11px; color:var(--text-lo); margin-bottom:4px;">Sedang menyusun jawaban...</div>
+            <div style="font-size:11px; color:var(--text-lo); margin-bottom:4px;">Sedang merespons...</div>
             <div class="pulse-row"><span></span><span></span><span></span></div>
           </div>
         `);
@@ -2159,14 +2134,58 @@
 
     function composeAnswer(raw) {
       const q = raw.trim();
-      if (db.pref.style === "padat") {
-        return `Inti untuk "${q}": tentukan target terdekat, kerjakan 1 langkah paling penting sekarang, lalu catat progresnya di projek.`;
+      const low = q.toLowerCase();
+      const friendly = db.pref.style !== "langkah";
+
+      const greetings = ["hai", "halo", "hi", "hei", "pagi", "siang", "sore", "malam", "assalamualaikum", "p"];
+      if (greetings.some((g) => low === g || low.startsWith(g + " ") || low.startsWith(g + "!"))) {
+        return friendly
+          ? "Halo! Kabar baik di sini. Ada yang lagi kamu pikirin atau mau kita susun bareng?"
+          : "Halo. Ada topik atau rencana yang ingin dibahas hari ini?";
       }
+
+      if (low.includes("kabar") || low.includes("gimana") || low.includes("apa kabar")) {
+        return "Aman dan siap nemenin! Kamu sendiri gimana harinya, lagi santai atau kejar target?";
+      }
+
+      if (low.includes("capek") || low.includes("lelah") || low.includes("pusing") || low.includes("bosan") || low.includes("stres")) {
+        return friendly
+          ? "Wajar kalau lagi kerasa capek. Tarik napas sebentar, rehat beberapa menit pakai mode Fokus di tab Clock, lalu lanjut pelan-pelan satu per satu."
+          : "Saran jeda singkat:\n1. Hentikan aktivitas berat 5–10 menit.\n2. Gunakan timer rehat di tab Clock.\n3. Lanjutkan satu tugas prioritas saja.";
+      }
+
+      if (low.includes("makasih") || low.includes("terima kasih") || low.includes("thanks")) {
+        return friendly
+          ? "Sama-sama! Kapan aja butuh teman diskusi atau nyusun langkah, tinggal ketik di sini."
+          : "Sama-sama. Silakan lanjutkan jika ada hal lain yang ingin disusun.";
+      }
+
+      if (
+        low.includes("rencana") ||
+        low.includes("langkah") ||
+        low.includes("projek") ||
+        low.includes("strategi") ||
+        low.includes("cara") ||
+        low.includes("buat") ||
+        low.includes("susun")
+      ) {
+        return [
+          `Boleh, kita uraikan "${q}" biar lebih ringan:`,
+          `1. Mulai dari bagian paling dasar dulu biar cepat jalan.`,
+          `2. Pecah jadi 2–3 langkah kecil yang jelas batas selesainya.`,
+          `3. Simpan ke tab Projek atau pasang waktunya di Clock.`
+        ].join("\n");
+      }
+
+      if (friendly) {
+        return `Menarik soal "${q}". Kalau mau, kita bisa obrolin dulu sudut pandangnya atau langsung pecah jadi langkah praktis—kamu lebih nyaman yang mana?`;
+      }
+
       return [
-        `Susunan langkah untuk "${q}":`,
-        `1. Tentukan target akhir yang jelas dan terukur.`,
-        `2. Pecah menjadi 3 langkah kecil agar mudah dieksekusi.`,
-        `3. Catat jadwalnya di Calendar atau masukkan ke Projek.`
+        `Catatan singkat untuk "${q}":`,
+        `1. Tentukan tujuan utama yang ingin dicapai.`,
+        `2. Pilih satu langkah pertama yang bisa dilakukan hari ini.`,
+        `3. Catat progresnya di agenda atau projek.`
       ].join("\n");
     }
 
@@ -2196,7 +2215,6 @@
       if (e.key === "Enter") submitMsg();
     });
 
-    /* Settings Modal */
     const modalPref = document.getElementById("modalPref");
 
     function loadPrefForm() {
@@ -2217,7 +2235,7 @@
       document.getElementById("pCalcSub").checked = !!p.calcSub;
       document.getElementById("pCalcKeep").checked = !!p.calcKeep;
       document.getElementById("pDelay").value = String(p.delay || 1900);
-      document.getElementById("pStyle").value = p.style || "langkah";
+      document.getElementById("pStyle").value = p.style || "ramah";
     }
 
     document.getElementById("openPrefBtn").addEventListener("click", () => {
@@ -2306,7 +2324,6 @@
       toast("Data direset");
     });
 
-    /* Boot */
     applyAppearance();
     renderCal();
     renderFc();
