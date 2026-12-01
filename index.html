@@ -3,75 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#070b14" />
+  <meta name="theme-color" content="#050811" />
   <title>CCCAI</title>
   <style>
     :root {
-      --bg-base: #070b14;
-      --bg-grad-1: rgba(56, 189, 248, 0.16);
-      --bg-grad-2: rgba(16, 185, 129, 0.12);
-      --bg-grad-3: rgba(139, 92, 246, 0.14);
-      --glass-surface: rgba(18, 26, 44, 0.66);
-      --glass-elevated: rgba(28, 40, 66, 0.72);
-      --glass-num: rgba(255, 255, 255, 0.055);
-      --glass-border: rgba(255, 255, 255, 0.13);
-      --glass-highlight: rgba(255, 255, 255, 0.24);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
+      --bg-void: #050811;
+      --orb-1: rgba(56, 189, 248, 0.24);
+      --orb-2: rgba(129, 140, 248, 0.20);
+      --orb-3: rgba(45, 212, 191, 0.16);
+      --orb-4: rgba(244, 114, 182, 0.08);
+      --glass-panel: rgba(15, 23, 42, 0.54);
+      --glass-card: rgba(22, 33, 58, 0.58);
+      --glass-tile: rgba(255, 255, 255, 0.065);
+      --glass-tile-hover: rgba(255, 255, 255, 0.12);
+      --line-subtle: rgba(255, 255, 255, 0.11);
+      --line-shine: rgba(255, 255, 255, 0.34);
+      --text-hi: #f8fafc;
+      --text-mid: #cbd5e1;
+      --text-lo: #8896ab;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.18);
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
-      --blur-sm: blur(8px);
-      --blur-md: blur(14px);
-      --nav-h: 76px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --glass-blur: blur(18px);
+      --tile-blur: blur(10px);
+      --dock-h: 78px;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-num: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    body.theme-obsidian {
-      --bg-base: #06070a;
-      --bg-grad-1: rgba(226, 232, 240, 0.11);
-      --bg-grad-2: rgba(148, 163, 184, 0.08);
-      --bg-grad-3: rgba(100, 116, 139, 0.10);
-      --glass-surface: rgba(16, 18, 24, 0.72);
-      --glass-elevated: rgba(26, 30, 38, 0.78);
-      --glass-num: rgba(255, 255, 255, 0.045);
+    body.skin-titanium {
+      --bg-void: #07080b;
+      --orb-1: rgba(226, 232, 240, 0.18);
+      --orb-2: rgba(148, 163, 184, 0.14);
+      --orb-3: rgba(203, 213, 225, 0.10);
+      --orb-4: rgba(100, 116, 139, 0.08);
+      --glass-panel: rgba(17, 19, 26, 0.62);
+      --glass-card: rgba(26, 30, 40, 0.64);
       --accent: #e2e8f0;
-      --accent-soft: rgba(226, 232, 240, 0.16);
+      --accent-2: #94a3b8;
+      --accent-glow: rgba(226, 232, 240, 0.22);
     }
 
-    body.theme-emerald {
-      --bg-base: #061210;
-      --bg-grad-1: rgba(16, 185, 129, 0.18);
-      --bg-grad-2: rgba(45, 212, 191, 0.12);
-      --bg-grad-3: rgba(56, 189, 248, 0.10);
-      --glass-surface: rgba(11, 28, 25, 0.68);
-      --glass-elevated: rgba(17, 42, 37, 0.74);
-      --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.18);
+    body.skin-aurora {
+      --bg-void: #051114;
+      --orb-1: rgba(20, 184, 166, 0.24);
+      --orb-2: rgba(56, 189, 248, 0.18);
+      --orb-3: rgba(16, 185, 129, 0.18);
+      --orb-4: rgba(139, 92, 246, 0.10);
+      --glass-panel: rgba(9, 25, 30, 0.58);
+      --glass-card: rgba(14, 38, 44, 0.60);
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(45, 212, 191, 0.28);
     }
 
-    body.theme-daylight {
-      --bg-base: #e8eef6;
-      --bg-grad-1: rgba(14, 165, 233, 0.18);
-      --bg-grad-2: rgba(16, 185, 129, 0.14);
-      --bg-grad-3: rgba(99, 102, 241, 0.12);
-      --glass-surface: rgba(255, 255, 255, 0.68);
-      --glass-elevated: rgba(255, 255, 255, 0.82);
-      --glass-num: rgba(255, 255, 255, 0.58);
-      --glass-border: rgba(15, 23, 42, 0.12);
-      --glass-highlight: rgba(255, 255, 255, 0.9);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+    body.skin-velvet {
+      --bg-void: #0c0714;
+      --orb-1: rgba(168, 85, 247, 0.22);
+      --orb-2: rgba(236, 72, 153, 0.15);
+      --orb-3: rgba(99, 102, 241, 0.18);
+      --orb-4: rgba(56, 189, 248, 0.08);
+      --glass-panel: rgba(22, 14, 36, 0.60);
+      --glass-card: rgba(34, 22, 54, 0.62);
+      --accent: #c084fc;
+      --accent-2: #f472b6;
+      --accent-glow: rgba(192, 132, 252, 0.28);
+    }
+
+    body.skin-alabaster {
+      --bg-void: #e9eef5;
+      --orb-1: rgba(14, 165, 233, 0.20);
+      --orb-2: rgba(99, 102, 241, 0.15);
+      --orb-3: rgba(20, 184, 166, 0.14);
+      --orb-4: rgba(245, 158, 11, 0.08);
+      --glass-panel: rgba(255, 255, 255, 0.64);
+      --glass-card: rgba(255, 255, 255, 0.72);
+      --glass-tile: rgba(255, 255, 255, 0.62);
+      --glass-tile-hover: rgba(255, 255, 255, 0.88);
+      --line-subtle: rgba(15, 23, 42, 0.11);
+      --line-shine: rgba(255, 255, 255, 0.95);
+      --text-hi: #0f172a;
+      --text-mid: #334155;
+      --text-lo: #64748b;
       --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.14);
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.22);
     }
 
-    body.no-glass {
-      --blur-sm: none;
-      --blur-md: none;
+    body.glass-lite {
+      --glass-blur: blur(8px);
+      --tile-blur: blur(4px);
+    }
+
+    body.glass-off {
+      --glass-blur: none;
+      --tile-blur: none;
     }
 
     * {
@@ -84,17 +113,18 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: var(--bg-base);
+      background-color: var(--bg-void);
       background-image:
-        radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 45%),
-        radial-gradient(circle at 88% 24%, var(--bg-grad-2), transparent 48%),
-        radial-gradient(circle at 50% 92%, var(--bg-grad-3), transparent 52%);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
+        radial-gradient(ellipse 80% 55% at 10% 8%, var(--orb-1), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 92% 20%, var(--orb-2), transparent 62%),
+        radial-gradient(ellipse 85% 60% at 75% 88%, var(--orb-3), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 20% 78%, var(--orb-4), transparent 60%);
+      color: var(--text-hi);
+      font-family: var(--font-ui);
       overflow: hidden;
     }
 
-    .app-frame {
+    .device-shell {
       display: flex;
       flex-direction: column;
       width: 100%;
@@ -104,141 +134,154 @@
       position: relative;
     }
 
-    /* Top Header */
-    .top-header {
-      padding: 12px 16px;
+    /* Liquid Glass Top Bar */
+    .top-bar {
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--glass-surface);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border-bottom: 1px solid var(--glass-border);
+      background: var(--glass-panel);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--line-subtle);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.22);
       z-index: 20;
       flex-shrink: 0;
     }
 
-    .profile-cluster {
+    .identity-wrap {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
     }
 
-    .profile-img {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      object-fit: cover;
-      border: 1.5px solid var(--glass-highlight);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      background: var(--glass-elevated);
+    .avatar-frame {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--line-shine), transparent 55%, var(--accent-glow));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      line-height: 1.15;
+    .avatar-pic {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      display: block;
+      background: var(--glass-card);
     }
 
-    .brand-caption {
+    .brand-h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
       font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
+      color: var(--text-lo);
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .glass-pill-btn {
-      border: 1px solid var(--glass-border);
-      background: var(--glass-elevated);
-      backdrop-filter: var(--blur-sm);
-      -webkit-backdrop-filter: var(--blur-sm);
-      color: var(--text-primary);
-      border-radius: 13px;
-      padding: 9px 13px;
+    .glass-action {
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      background: linear-gradient(180deg, var(--glass-tile-hover), var(--glass-tile));
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      color: var(--text-hi);
+      border-radius: 14px;
+      padding: 9px 14px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      box-shadow: inset 0 1px 0 var(--line-shine), 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.14s ease;
     }
 
-    .glass-pill-btn:active {
-      transform: scale(0.96);
+    .glass-action:active {
+      transform: scale(0.95);
     }
 
-    /* Main Scrollable Canvas */
-    .viewport {
+    /* Full-Height Viewport */
+    .stage {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px calc(var(--nav-h) + 26px);
+      padding: 14px 16px calc(var(--dock-h) + 28px);
       display: flex;
       flex-direction: column;
       scrollbar-width: none;
     }
 
-    .viewport::-webkit-scrollbar {
+    .stage::-webkit-scrollbar {
       display: none;
     }
 
-    .tab-page {
+    .screen-view {
       display: none;
       flex: 1;
       flex-direction: column;
+      min-height: 100%;
     }
 
-    .tab-page.active {
+    .screen-view.active {
       display: flex;
-      animation: pageEnter 0.22s ease;
+      animation: riseIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes pageEnter {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Slide Bar */
-    .slide-switcher {
+    /* Segmented Slide Switcher */
+    .seg-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
       padding: 6px;
-      border-radius: 18px;
-      background: var(--glass-surface);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      background: var(--glass-panel);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      box-shadow: inset 0 1px 1px var(--line-shine), 0 10px 24px rgba(0, 0, 0, 0.22);
       margin-bottom: 14px;
       flex-shrink: 0;
     }
 
-    .slide-btn {
+    .seg-btn {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text-secondary);
+      color: var(--text-lo);
       padding: 11px 8px;
-      border-radius: 13px;
+      border-radius: 15px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.2px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.18s ease;
     }
 
-    .slide-btn.active {
-      background: var(--accent);
-      color: #06101c;
-      border-color: var(--glass-highlight);
-      box-shadow: 0 4px 14px var(--accent-soft);
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050811;
+      border-color: var(--line-shine);
+      box-shadow: 0 6px 18px var(--accent-glow);
     }
 
-    /* Full-Height Carousel Track */
-    .deck-track {
+    /* Tall Carousel */
+    .rail {
       display: flex;
       flex: 1;
       overflow-x: auto;
@@ -246,13 +289,14 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
       gap: 14px;
+      min-height: calc(100dvh - 220px);
     }
 
-    .deck-track::-webkit-scrollbar {
+    .rail::-webkit-scrollbar {
       display: none;
     }
 
-    .deck-slide {
+    .rail-page {
       flex: 0 0 100%;
       scroll-snap-align: start;
       display: flex;
@@ -261,61 +305,71 @@
       min-height: 100%;
     }
 
-    .glass-card {
-      background: var(--glass-surface);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
-      border-radius: 24px;
+    .lg-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--glass-card), var(--glass-panel));
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      border-radius: 28px;
       padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      box-shadow:
+        inset 0 1px 1px var(--line-shine),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+        0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
-    .glass-card.stretch {
+    .lg-card.tall {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 100%;
     }
 
-    /* Calendar with Liquid Glass Numbers */
-    .cal-top {
+    /* Liquid Glass Calendar */
+    .cal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
     }
 
-    .cal-title {
-      font-size: 18px;
+    .cal-month {
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: -0.2px;
     }
 
-    .cal-grid {
+    .cal-matrix {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 7px;
+      gap: 8px;
       text-align: center;
     }
 
-    .cal-weekday {
+    .cal-dow {
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-secondary);
-      padding-bottom: 6px;
+      color: var(--text-lo);
+      padding-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
-    .cal-num-tile {
-      aspect-ratio: 1 / 1.08;
-      border-radius: 15px;
-      background: var(--glass-num);
-      backdrop-filter: var(--blur-sm);
-      -webkit-backdrop-filter: var(--blur-sm);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
-      color: var(--text-primary);
+    .lg-day {
+      aspect-ratio: 1 / 1.16;
+      border-radius: 17px;
+      background:
+        radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.16), transparent 65%),
+        var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      color: var(--text-hi);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -323,127 +377,162 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 1px 1px var(--glass-highlight), 0 4px 10px rgba(0, 0, 0, 0.14);
-      transition: transform 0.12s ease, background 0.15s ease;
+      box-shadow:
+        inset 0 1px 1px var(--line-shine),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.16),
+        0 6px 14px rgba(0, 0, 0, 0.18);
+      transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .cal-num-tile:active {
-      transform: scale(0.93);
+    .lg-day:hover {
+      background:
+        radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.24), transparent 65%),
+        var(--glass-tile-hover);
     }
 
-    .cal-num-tile.empty-slot {
+    .lg-day:active {
+      transform: scale(0.92);
+    }
+
+    .lg-day.ghost {
       background: transparent;
       border-color: transparent;
       box-shadow: none;
-      cursor: default;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       pointer-events: none;
     }
 
-    .cal-num-tile.is-today {
+    .lg-day.today {
       border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent), 0 6px 14px var(--accent-soft);
+      box-shadow:
+        inset 0 1px 1px var(--line-shine),
+        0 0 0 1px var(--accent),
+        0 8px 18px var(--accent-glow);
     }
 
-    .cal-num-tile.is-selected {
-      background: var(--accent);
-      color: #06101c;
+    .lg-day.picked {
+      background: linear-gradient(145deg, var(--accent), var(--accent-2));
+      color: #050811;
       font-weight: 800;
-      border-color: var(--glass-highlight);
+      border-color: var(--line-shine);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.65),
+        0 10px 22px var(--accent-glow);
     }
 
-    .cal-num-tile.has-item::after {
+    .lg-day.noted::after {
       content: "";
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--amber);
+      background: var(--warn);
       position: absolute;
-      bottom: 5px;
+      bottom: 6px;
+      box-shadow: 0 0 8px var(--warn);
     }
 
-    .cal-num-tile.is-selected.has-item::after {
-      background: #06101c;
+    .lg-day.picked.noted::after {
+      background: #050811;
+      box-shadow: none;
     }
 
-    .agenda-panel {
+    .cal-footer-stack {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid var(--line-subtle);
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
+      justify-content: space-between;
     }
 
-    .agenda-item {
+    .event-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 13px;
-      border-radius: 14px;
-      background: var(--glass-num);
-      border: 1px solid var(--glass-border);
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
       font-size: 13px;
     }
 
-    /* Clock, Stopwatch, Timer & World/Quick Focus */
-    .hero-clock-box {
+    /* Clock Module */
+    .time-hero {
       text-align: center;
-      padding: 20px 12px;
-      border-radius: 20px;
-      background: var(--glass-num);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
+      padding: 24px 14px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.14), transparent 70%),
+        var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      box-shadow: inset 0 1px 1px var(--line-shine), 0 10px 24px rgba(0, 0, 0, 0.2);
     }
 
-    .hero-clock-digits {
-      font-family: var(--font-mono);
-      font-size: 42px;
+    .time-digits {
+      font-family: var(--font-num);
+      font-size: 46px;
       font-weight: 800;
       letter-spacing: 1px;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
-    .hero-clock-sub {
+    .time-cal-line {
       font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 6px;
+      color: var(--text-mid);
+      margin-top: 8px;
     }
 
-    .pill-strip {
+    .mode-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin: 14px 0;
     }
 
-    .pill-tab {
-      padding: 9px 6px;
-      border-radius: 13px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-num);
-      color: var(--text-secondary);
+    .mode-pill {
+      padding: 10px 6px;
+      border-radius: 15px;
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      background: var(--glass-tile);
+      color: var(--text-mid);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .pill-tab.active {
-      background: var(--accent-soft);
-      color: var(--text-primary);
+    .mode-pill.active {
+      background: var(--accent-glow);
+      color: var(--text-hi);
       border-color: var(--accent);
     }
 
-    .counter-readout {
-      font-family: var(--font-mono);
-      font-size: 36px;
+    .chrono-num {
+      font-family: var(--font-num);
+      font-size: 40px;
       font-weight: 800;
       text-align: center;
-      padding: 14px 0;
+      padding: 18px 0;
     }
 
-    .preset-row {
+    .btn-cluster {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .preset-strip {
       display: flex;
       gap: 7px;
       justify-content: center;
@@ -451,186 +540,221 @@
       margin-bottom: 12px;
     }
 
-    .action-cluster {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
     .btn {
-      border: 1px solid var(--glass-border);
-      border-radius: 13px;
-      padding: 10px 15px;
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      border-radius: 15px;
+      padding: 11px 16px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      background: var(--glass-elevated);
-      color: var(--text-primary);
+      background: var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      color: var(--text-hi);
+      box-shadow: inset 0 1px 0 var(--line-shine), 0 4px 12px rgba(0, 0, 0, 0.16);
       transition: transform 0.12s ease;
     }
 
     .btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #06101c;
-      border-color: var(--glass-highlight);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050811;
+      font-weight: 800;
     }
 
-    .btn-ok {
-      background: var(--emerald);
-      color: #042016;
-      border-color: transparent;
+    .btn-good {
+      background: rgba(52, 211, 153, 0.22);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.45);
     }
 
-    .btn-warn {
-      background: var(--amber);
-      color: #1f1402;
-      border-color: transparent;
+    .btn-caution {
+      background: rgba(251, 191, 36, 0.22);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.45);
     }
 
-    .btn-del {
-      background: rgba(251, 113, 133, 0.2);
-      color: var(--rose);
-      border-color: rgba(251, 113, 133, 0.35);
+    .btn-alert {
+      background: rgba(251, 113, 133, 0.20);
+      color: var(--bad);
+      border-color: rgba(251, 113, 133, 0.42);
     }
 
-    .btn-xs {
-      padding: 6px 10px;
+    .btn-mini {
+      padding: 7px 11px;
       font-size: 11px;
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
-    .lap-scroll {
-      margin-top: 12px;
-      max-height: 150px;
+    .splits-feed {
+      margin-top: 14px;
+      max-height: 170px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-family: var(--font-mono);
+      gap: 7px;
+      font-family: var(--font-num);
       font-size: 12px;
     }
 
-    .lap-row {
+    .split-item {
       display: flex;
       justify-content: space-between;
-      padding: 7px 11px;
-      border-radius: 10px;
-      background: var(--glass-num);
-      border: 1px solid var(--glass-border);
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: var(--glass-tile);
+      border: 1px solid var(--line-subtle);
     }
 
-    /* Calculator + Quick Unit/Percent Helper */
-    .calc-display {
-      background: var(--glass-num);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
-      border-radius: 20px;
-      padding: 16px;
+    /* Calculator Module */
+    .calc-readout-box {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.13), transparent 65%),
+        var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      border-radius: 24px;
+      padding: 18px;
       text-align: right;
       margin-bottom: 14px;
+      box-shadow: inset 0 1px 1px var(--line-shine), 0 10px 24px rgba(0, 0, 0, 0.2);
     }
 
-    .calc-formula {
+    .calc-sub-line {
       min-height: 20px;
       font-size: 12px;
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
+      color: var(--text-lo);
+      font-family: var(--font-num);
       word-break: break-all;
     }
 
-    .calc-answer {
-      font-size: 36px;
+    .calc-main-num {
+      font-size: 40px;
       font-weight: 800;
-      font-family: var(--font-mono);
+      font-family: var(--font-num);
       margin-top: 6px;
       word-break: break-all;
     }
 
-    .keypad-5x4 {
+    .numpad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
+      gap: 10px;
       flex: 1;
     }
 
-    .key-btn {
-      min-height: 54px;
-      border-radius: 16px;
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
-      background: var(--glass-num);
-      backdrop-filter: var(--blur-sm);
-      -webkit-backdrop-filter: var(--blur-sm);
-      color: var(--text-primary);
-      font-size: 17px;
+    .pad-btn {
+      min-height: 58px;
+      border-radius: 18px;
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      background:
+        radial-gradient(circle at 30% 15%, rgba(255, 255, 255, 0.14), transparent 65%),
+        var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      color: var(--text-hi);
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      box-shadow: inset 0 1px 1px var(--line-shine), 0 6px 14px rgba(0, 0, 0, 0.18);
       transition: transform 0.1s ease;
     }
 
-    .key-btn:active {
-      transform: scale(0.94);
+    .pad-btn:active {
+      transform: scale(0.93);
     }
 
-    .key-btn.op-key {
+    .pad-btn.fn-key {
       color: var(--accent);
     }
 
-    .key-btn.eq-key {
-      background: var(--accent);
-      color: #06101c;
+    .pad-btn.eval-key {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050811;
       font-weight: 800;
     }
 
-    .calc-history-strip {
+    .calc-log {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid var(--line-subtle);
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 125px;
+      max-height: 140px;
       overflow-y: auto;
-      font-family: var(--font-mono);
+      font-family: var(--font-num);
       font-size: 12px;
-      color: var(--text-secondary);
+      color: var(--text-mid);
     }
 
-    /* Projects */
-    .proj-card {
-      background: var(--glass-surface);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
-      border-radius: 22px;
+    /* Projects & Extra Productivity Tools */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .stat-glass {
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      font-family: var(--font-num);
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-lo);
+      margin-top: 2px;
+    }
+
+    .proj-item-card {
+      background: linear-gradient(160deg, var(--glass-card), var(--glass-panel));
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      border-radius: 24px;
       padding: 16px;
       margin-bottom: 12px;
+      box-shadow: inset 0 1px 1px var(--line-shine), 0 12px 28px rgba(0, 0, 0, 0.24);
     }
 
-    .meter-track {
+    .prog-rail {
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: var(--glass-num);
+      background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
       margin: 10px 0 12px;
-      border: 1px solid var(--glass-border);
     }
 
-    .meter-fill {
+    .prog-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--emerald));
+      background: linear-gradient(90deg, var(--accent), var(--ok));
       transition: width 0.25s ease;
     }
 
-    .checklist-item {
+    .step-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -639,7 +763,7 @@
       font-size: 13px;
     }
 
-    .checklist-label {
+    .step-check {
       display: flex;
       align-items: center;
       gap: 9px;
@@ -647,38 +771,41 @@
       cursor: pointer;
     }
 
-    .checklist-label input {
+    .step-check input {
       width: 17px;
       height: 17px;
-      accent-color: var(--emerald);
+      accent-color: var(--ok);
     }
 
-    .done-text {
+    .step-done {
       text-decoration: line-through;
-      color: var(--text-secondary);
+      color: var(--text-lo);
     }
 
-    /* Inputs */
-    .field {
+    /* Form Controls */
+    .ctrl {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-num);
-      color: var(--text-primary);
+      padding: 11px 13px;
+      border-radius: 15px;
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      background: var(--glass-tile);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
+      color: var(--text-hi);
       font-size: 13px;
       font-family: inherit;
     }
 
-    .field-lbl {
+    .ctrl-label {
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-secondary);
+      color: var(--text-mid);
       margin-bottom: 6px;
     }
 
-    /* Bottom Bar */
+    /* Bottom Dock */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -686,107 +813,108 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 540px;
-      height: var(--nav-h);
-      background: var(--glass-surface);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border-top: 1px solid var(--glass-border);
+      height: var(--dock-h);
+      background: var(--glass-panel);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-top: 1px solid var(--line-subtle);
+      box-shadow: inset 0 1px 0 var(--line-shine), 0 -10px 28px rgba(0, 0, 0, 0.35);
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 0 18px;
+      padding: 0 20px;
       z-index: 25;
     }
 
-    .dock-tab {
+    .dock-btn {
       border: none;
       background: transparent;
-      color: var(--text-secondary);
+      color: var(--text-lo);
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       cursor: pointer;
       padding: 8px;
     }
 
-    .dock-tab.active {
+    .dock-btn.active {
       color: var(--accent);
     }
 
     .dock-plus {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      border: 1px solid var(--glass-highlight);
-      background: var(--text-primary);
-      color: var(--bg-base);
-      font-size: 28px;
+      border: 1px solid var(--line-shine);
+      background: linear-gradient(145deg, var(--text-hi), var(--text-mid));
+      color: var(--bg-void);
+      font-size: 30px;
       font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transform: translateY(-12px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transform: translateY(-14px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
     }
 
-    /* Side Assistant Trigger & Drawer */
-    .side-trigger {
+    /* Floating Side Trigger & Drawer */
+    .float-side {
       position: fixed;
       right: max(14px, calc(50% - 254px));
-      bottom: calc(var(--nav-h) + 18px);
+      bottom: calc(var(--dock-h) + 20px);
       z-index: 24;
-      border: 1px solid var(--glass-highlight);
+      border: 1px solid var(--line-shine);
       border-radius: 999px;
-      padding: 11px 16px;
-      background: var(--glass-elevated);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      color: var(--text-primary);
+      padding: 11px 17px;
+      background: linear-gradient(135deg, var(--glass-card), var(--glass-panel));
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      color: var(--text-hi);
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 1px 1px var(--line-shine), 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .scrim {
+    .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.58);
-      backdrop-filter: var(--blur-sm);
-      -webkit-backdrop-filter: var(--blur-sm);
+      background: rgba(2, 5, 12, 0.62);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
       z-index: 40;
       display: none;
     }
 
-    .scrim.open {
+    .backdrop.open {
       display: block;
     }
 
-    .side-panel {
+    .drawer {
       position: fixed;
       top: 0;
       right: 0;
-      width: min(380px, 92vw);
+      width: min(384px, 92vw);
       height: 100dvh;
-      background: var(--glass-surface);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border-left: 1px solid var(--glass-border);
+      background: linear-gradient(165deg, var(--glass-card), var(--glass-panel));
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-left: 1px solid var(--line-shine);
       z-index: 45;
       transform: translateX(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       padding: 16px;
     }
 
-    .side-panel.open {
+    .drawer.open {
       transform: translateX(0);
     }
 
-    .chat-stream {
+    .msg-list {
       flex: 1;
       overflow-y: auto;
       display: flex;
@@ -795,120 +923,124 @@
       padding: 12px 0;
     }
 
-    .msg-bubble {
-      padding: 11px 13px;
-      border-radius: 16px;
+    .bubble {
+      padding: 12px 14px;
+      border-radius: 18px;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.52;
       white-space: pre-wrap;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
     }
 
-    .msg-bubble.user {
-      background: var(--accent);
-      color: #06101c;
+    .bubble.me {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050811;
       align-self: flex-end;
       max-width: 85%;
-      font-weight: 600;
+      font-weight: 700;
       border-color: transparent;
     }
 
-    .msg-bubble.reply {
-      background: var(--glass-elevated);
-      color: var(--text-primary);
+    .bubble.bot {
+      background: var(--glass-tile);
+      color: var(--text-hi);
       align-self: flex-start;
       max-width: 92%;
     }
 
-    .thinking-dots {
+    .pulse-row {
       display: inline-flex;
       gap: 5px;
       align-items: center;
-      padding: 2px 2px;
+      margin-top: 2px;
     }
 
-    .thinking-dots span {
+    .pulse-row span {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      animation: pulseDot 1.1s infinite ease-in-out;
+      animation: bounceDot 1.15s infinite ease-in-out;
     }
 
-    .thinking-dots span:nth-child(2) { animation-delay: 0.18s; }
-    .thinking-dots span:nth-child(3) { animation-delay: 0.36s; }
+    .pulse-row span:nth-child(2) { animation-delay: 0.18s; }
+    .pulse-row span:nth-child(3) { animation-delay: 0.36s; }
 
-    @keyframes pulseDot {
-      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
-      40% { transform: scale(1.05); opacity: 1; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
     }
 
-    /* Sheet Modal */
-    .sheet-overlay {
+    /* Bottom Sheet Modal */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.65);
-      backdrop-filter: var(--blur-sm);
-      -webkit-backdrop-filter: var(--blur-sm);
+      background: rgba(2, 5, 12, 0.68);
+      backdrop-filter: var(--tile-blur);
+      -webkit-backdrop-filter: var(--tile-blur);
       z-index: 50;
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .sheet-overlay.open {
+    .modal-bg.open {
       display: flex;
     }
 
-    .sheet-card {
+    .modal-panel {
       width: 100%;
       max-width: 540px;
       max-height: 90dvh;
       overflow-y: auto;
-      background: var(--glass-surface);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border-top: 1px solid var(--glass-highlight);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 20px 16px 32px;
+      background: linear-gradient(165deg, var(--glass-card), var(--glass-panel));
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-top: 1px solid var(--line-shine);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 20px 16px 34px;
+      box-shadow: inset 0 1px 1px var(--line-shine), 0 -16px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .cfg-group {
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 13px;
+    .pref-box {
+      border: 1px solid var(--line-subtle);
+      border-top-color: var(--line-shine);
+      border-radius: 20px;
+      padding: 14px;
       margin-bottom: 12px;
-      background: var(--glass-num);
+      background: var(--glass-tile);
     }
 
-    .cfg-title {
+    .pref-head {
       font-size: 13px;
       font-weight: 800;
       color: var(--accent);
       margin-bottom: 8px;
+      letter-spacing: 0.2px;
     }
 
-    .cfg-row {
+    .pref-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 7px 0;
+      padding: 8px 0;
       font-size: 13px;
     }
 
-    .notice-pill {
+    .hud-toast {
       position: fixed;
-      top: 76px;
+      top: 78px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
-      background: var(--glass-elevated);
-      backdrop-filter: var(--blur-md);
-      -webkit-backdrop-filter: var(--blur-md);
-      border: 1px solid var(--glass-highlight);
-      color: var(--text-primary);
-      padding: 8px 15px;
+      background: var(--glass-card);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--line-shine);
+      color: var(--text-hi);
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -916,374 +1048,392 @@
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 60;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
     }
 
-    .notice-pill.show {
+    .hud-toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="app-frame">
-    <!-- Header -->
-    <header class="top-header">
-      <div class="profile-cluster">
-        <img id="avatarPreview" class="profile-img" alt="Profil" />
+  <div class="device-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="identity-wrap">
+        <div class="avatar-frame">
+          <img id="avatarImg" class="avatar-pic" alt="Profil" />
+        </div>
         <div style="min-width:0;">
-          <div class="brand-title">CCCAI</div>
-          <div class="brand-caption" id="headerSubtitle">Ruang Kerja Pribadi</div>
+          <div class="brand-h1">CCCAI</div>
+          <div class="brand-tag" id="subBanner">Ruang Kerja Pribadi</div>
         </div>
       </div>
-      <button class="glass-pill-btn" id="btnOpenSetting" type="button">⚙ Setting</button>
+      <button class="glass-action" id="openPrefBtn" type="button">⚙ Setting</button>
     </header>
 
-    <div class="notice-pill" id="noticePill"></div>
+    <div class="hud-toast" id="hudToast"></div>
 
-    <!-- Main Content -->
-    <main class="viewport">
-      <!-- TAB 1: UTAMA -->
-      <section class="tab-page active" id="pageUtama">
-        <div class="slide-switcher">
-          <button class="slide-btn active" data-slide-idx="0" type="button">Calendar</button>
-          <button class="slide-btn" data-slide-idx="1" type="button">Clock</button>
-          <button class="slide-btn" data-slide-idx="2" type="button">Calculator</button>
+    <!-- Main Stage -->
+    <main class="stage">
+      <!-- UTAMA -->
+      <section class="screen-view active" id="viewUtama">
+        <div class="seg-bar">
+          <button class="seg-btn active" data-s="0" type="button">Calendar</button>
+          <button class="seg-btn" data-s="1" type="button">Clock</button>
+          <button class="seg-btn" data-s="2" type="button">Calculator</button>
         </div>
 
-        <div class="deck-track" id="deckTrack">
+        <div class="rail" id="rail">
           <!-- SLIDE 1: CALENDAR -->
-          <div class="deck-slide">
-            <div class="glass-card stretch">
+          <div class="rail-page">
+            <div class="lg-card tall">
               <div>
-                <div class="cal-top">
-                  <button class="btn btn-xs" id="calPrevBtn" type="button">◀</button>
-                  <div class="cal-title" id="calTitleText">Desember 2026</div>
-                  <button class="btn btn-xs" id="calNextBtn" type="button">▶</button>
+                <div class="cal-head">
+                  <button class="btn btn-mini" id="prevM" type="button">◀</button>
+                  <div class="cal-month" id="calMonth">Desember 2026</div>
+                  <button class="btn btn-mini" id="nextM" type="button">▶</button>
                 </div>
-                <div class="cal-grid" id="calWeekdays"></div>
-                <div class="cal-grid" id="calDays" style="margin-top:6px;"></div>
+                <div class="cal-matrix" id="calDow"></div>
+                <div class="cal-matrix" id="calGrid" style="margin-top:8px;"></div>
               </div>
 
-              <div class="agenda-panel">
+              <div class="cal-footer-stack">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="font-size:13px;" id="agendaHeading">Agenda Tanggal</strong>
-                  <button class="btn btn-xs" id="calTodayBtn" type="button">Hari Ini</button>
+                  <strong style="font-size:13px;" id="agendaTitle">Agenda Tanggal</strong>
+                  <button class="btn btn-mini" id="goTodayBtn" type="button">Hari Ini</button>
                 </div>
-                <div id="agendaList" style="display:flex; flex-direction:column; gap:7px; max-height:150px; overflow-y:auto;"></div>
+                <div id="agendaItems" style="display:flex; flex-direction:column; gap:7px; max-height:148px; overflow-y:auto;"></div>
                 <div style="display:flex; gap:8px;">
-                  <input class="field" id="agendaInput" type="text" placeholder="Tambah agenda atau pengingat..." />
-                  <button class="btn btn-accent btn-xs" id="agendaSaveBtn" type="button">Simpan</button>
+                  <input class="ctrl" id="agendaTxt" type="text" placeholder="Catat agenda atau jadwal..." />
+                  <button class="btn btn-primary btn-mini" id="saveAgendaBtn" type="button">Simpan</button>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- SLIDE 2: CLOCK -->
-          <div class="deck-slide">
-            <div class="glass-card stretch">
+          <div class="rail-page">
+            <div class="lg-card tall">
               <div>
-                <div class="hero-clock-box">
-                  <div class="hero-clock-digits" id="clockMain">00:00:00</div>
-                  <div class="hero-clock-sub" id="clockSubdate">Selasa, 1 Desember 2026</div>
+                <div class="time-hero">
+                  <div class="time-digits" id="clockNow">00:00:00</div>
+                  <div class="time-cal-line" id="clockDate">Selasa, 1 Desember 2026</div>
                 </div>
 
-                <div class="pill-strip">
-                  <button class="pill-tab active" data-clock-tab="sw" type="button">Stopwatch</button>
-                  <button class="pill-tab" data-clock-tab="tm" type="button">Timer</button>
-                  <button class="pill-tab" data-clock-tab="fc" type="button">Sesi Fokus</button>
+                <div class="mode-pills">
+                  <button class="mode-pill active" data-m="sw" type="button">Stopwatch</button>
+                  <button class="mode-pill" data-m="tm" type="button">Timer</button>
+                  <button class="mode-pill" data-m="fc" type="button">Fokus</button>
                 </div>
 
                 <!-- Stopwatch -->
-                <div id="panelSw">
-                  <div class="counter-readout" id="swReadout">00:00.0</div>
-                  <div class="action-cluster">
-                    <button class="btn btn-ok" id="swToggleBtn" type="button">Mulai</button>
-                    <button class="btn" id="swLapBtn" type="button">Putaran</button>
-                    <button class="btn btn-del" id="swClearBtn" type="button">Ulang</button>
+                <div id="boxSw">
+                  <div class="chrono-num" id="swOut">00:00.0</div>
+                  <div class="btn-cluster">
+                    <button class="btn btn-good" id="swStart" type="button">Mulai</button>
+                    <button class="btn" id="swSplit" type="button">Putaran</button>
+                    <button class="btn btn-alert" id="swReset" type="button">Ulang</button>
                   </div>
-                  <div class="lap-scroll" id="swLapBox"></div>
+                  <div class="splits-feed" id="swSplits"></div>
                 </div>
 
                 <!-- Timer -->
-                <div id="panelTm" style="display:none;">
-                  <div class="preset-row">
-                    <button class="btn btn-xs" data-preset="180" type="button">3m</button>
-                    <button class="btn btn-xs" data-preset="300" type="button">5m</button>
-                    <button class="btn btn-xs" data-preset="600" type="button">10m</button>
-                    <button class="btn btn-xs" data-preset="900" type="button">15m</button>
+                <div id="boxTm" style="display:none;">
+                  <div class="preset-strip">
+                    <button class="btn btn-mini" data-sec="180" type="button">3m</button>
+                    <button class="btn btn-mini" data-sec="300" type="button">5m</button>
+                    <button class="btn btn-mini" data-sec="600" type="button">10m</button>
+                    <button class="btn btn-mini" data-sec="900" type="button">15m</button>
+                    <button class="btn btn-mini" data-sec="1800" type="button">30m</button>
                   </div>
                   <div style="display:flex; gap:8px; justify-content:center; margin-bottom:8px;">
-                    <input class="field" id="tmMin" type="number" min="0" max="999" value="5" style="width:84px; text-align:center;" />
-                    <span style="align-self:center; font-size:12px; color:var(--text-secondary);">mnt</span>
-                    <input class="field" id="tmSec" type="number" min="0" max="59" value="0" style="width:84px; text-align:center;" />
-                    <span style="align-self:center; font-size:12px; color:var(--text-secondary);">dtk</span>
+                    <input class="ctrl" id="tmM" type="number" min="0" max="999" value="5" style="width:84px; text-align:center;" />
+                    <span style="align-self:center; font-size:12px; color:var(--text-lo);">mnt</span>
+                    <input class="ctrl" id="tmS" type="number" min="0" max="59" value="0" style="width:84px; text-align:center;" />
+                    <span style="align-self:center; font-size:12px; color:var(--text-lo);">dtk</span>
                   </div>
-                  <div class="counter-readout" id="tmReadout">05:00</div>
-                  <div class="action-cluster">
-                    <button class="btn btn-ok" id="tmRunBtn" type="button">Mulai</button>
-                    <button class="btn btn-warn" id="tmHoldBtn" type="button">Jeda</button>
-                    <button class="btn btn-del" id="tmResetBtn" type="button">Ulang</button>
+                  <div class="chrono-num" id="tmOut">05:00</div>
+                  <div class="btn-cluster">
+                    <button class="btn btn-good" id="tmStart" type="button">Mulai</button>
+                    <button class="btn btn-caution" id="tmPause" type="button">Jeda</button>
+                    <button class="btn btn-alert" id="tmReset" type="button">Ulang</button>
                   </div>
                 </div>
 
-                <!-- Focus Session -->
-                <div id="panelFc" style="display:none;">
-                  <div class="counter-readout" id="fcReadout">25:00</div>
-                  <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-bottom:10px;" id="fcStatus">
-                    Sesi kerja terfokus 25 menit
+                <!-- Focus -->
+                <div id="boxFc" style="display:none;">
+                  <div class="chrono-num" id="fcOut">25:00</div>
+                  <div style="text-align:center; font-size:12px; color:var(--text-mid); margin-bottom:12px;" id="fcHint">
+                    Mode kerja terfokus siap dimulai
                   </div>
-                  <div class="action-cluster">
-                    <button class="btn btn-ok" id="fcStartBtn" type="button">Mulai Fokus</button>
-                    <button class="btn" id="fcBreakBtn" type="button">Rehat 5m</button>
-                    <button class="btn btn-del" id="fcResetBtn" type="button">Ulang</button>
+                  <div class="btn-cluster">
+                    <button class="btn btn-good" id="fcGo" type="button">Mulai Fokus</button>
+                    <button class="btn" id="fcRest" type="button">Rehat 5m</button>
+                    <button class="btn btn-alert" id="fcStop" type="button">Ulang</button>
                   </div>
                 </div>
+              </div>
+
+              <div style="text-align:center; font-size:11px; color:var(--text-lo); padding-top:12px;">
+                Sinkronisasi waktu perangkat aktif
               </div>
             </div>
           </div>
 
           <!-- SLIDE 3: CALCULATOR -->
-          <div class="deck-slide">
-            <div class="glass-card stretch">
+          <div class="rail-page">
+            <div class="lg-card tall">
               <div>
-                <div class="calc-display">
-                  <div class="calc-formula" id="calcFormula"></div>
-                  <div class="calc-answer" id="calcAnswer">0</div>
+                <div class="calc-readout-box">
+                  <div class="calc-sub-line" id="calcSub"></div>
+                  <div class="calc-main-num" id="calcMain">0</div>
                 </div>
 
-                <div class="keypad-5x4" id="keypadBox">
-                  <button class="key-btn op-key" data-key="C" type="button">C</button>
-                  <button class="key-btn op-key" data-key="DEL" type="button">⌫</button>
-                  <button class="key-btn op-key" data-key="%" type="button">%</button>
-                  <button class="key-btn op-key" data-key="/" type="button">÷</button>
+                <div class="numpad" id="numpad">
+                  <button class="pad-btn fn-key" data-k="C" type="button">C</button>
+                  <button class="pad-btn fn-key" data-k="DEL" type="button">⌫</button>
+                  <button class="pad-btn fn-key" data-k="%" type="button">%</button>
+                  <button class="pad-btn fn-key" data-k="/" type="button">÷</button>
 
-                  <button class="key-btn" data-key="7" type="button">7</button>
-                  <button class="key-btn" data-key="8" type="button">8</button>
-                  <button class="key-btn" data-key="9" type="button">9</button>
-                  <button class="key-btn op-key" data-key="*" type="button">×</button>
+                  <button class="pad-btn" data-k="7" type="button">7</button>
+                  <button class="pad-btn" data-k="8" type="button">8</button>
+                  <button class="pad-btn" data-k="9" type="button">9</button>
+                  <button class="pad-btn fn-key" data-k="*" type="button">×</button>
 
-                  <button class="key-btn" data-key="4" type="button">4</button>
-                  <button class="key-btn" data-key="5" type="button">5</button>
-                  <button class="key-btn" data-key="6" type="button">6</button>
-                  <button class="key-btn op-key" data-key="-" type="button">−</button>
+                  <button class="pad-btn" data-k="4" type="button">4</button>
+                  <button class="pad-btn" data-k="5" type="button">5</button>
+                  <button class="pad-btn" data-k="6" type="button">6</button>
+                  <button class="pad-btn fn-key" data-k="-" type="button">−</button>
 
-                  <button class="key-btn" data-key="1" type="button">1</button>
-                  <button class="key-btn" data-key="2" type="button">2</button>
-                  <button class="key-btn" data-key="3" type="button">3</button>
-                  <button class="key-btn op-key" data-key="+" type="button">+</button>
+                  <button class="pad-btn" data-k="1" type="button">1</button>
+                  <button class="pad-btn" data-k="2" type="button">2</button>
+                  <button class="pad-btn" data-k="3" type="button">3</button>
+                  <button class="pad-btn fn-key" data-k="+" type="button">+</button>
 
-                  <button class="key-btn op-key" data-key="SIGN" type="button">±</button>
-                  <button class="key-btn" data-key="0" type="button">0</button>
-                  <button class="key-btn" data-key="." type="button">.</button>
-                  <button class="key-btn eq-key" data-key="=" type="button">=</button>
+                  <button class="pad-btn fn-key" data-k="SIGN" type="button">±</button>
+                  <button class="pad-btn" data-k="0" type="button">0</button>
+                  <button class="pad-btn" data-k="." type="button">.</button>
+                  <button class="pad-btn eval-key" data-k="=" type="button">=</button>
                 </div>
               </div>
 
-              <div class="calc-history-strip" id="calcHistoryList"></div>
+              <div class="calc-log" id="calcLog"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: PROJEK -->
-      <section class="tab-page" id="pageProjek">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <!-- PROJEK -->
+      <section class="screen-view" id="viewProjek">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <div>
-            <h2 style="margin:0; font-size:19px; font-weight:800;">Projek</h2>
-            <small style="color:var(--text-secondary);">Pantau progres & langkah kerja</small>
+            <h2 style="margin:0; font-size:20px; font-weight:800;">Projek</h2>
+            <small style="color:var(--text-lo);">Alur kerja & penyelesaian langkah</small>
           </div>
-          <button class="btn btn-accent btn-xs" id="btnNewProjTab" type="button">+ Projek</button>
+          <button class="btn btn-primary btn-mini" id="addProjTopBtn" type="button">+ Projek</button>
         </div>
-        <div id="projListArea"></div>
+
+        <div class="summary-strip" id="projStats"></div>
+        <div id="projList"></div>
       </section>
     </main>
 
-    <!-- Floating Side Assistant Button -->
-    <button class="side-trigger" id="btnOpenSide" type="button">✦ ASISTEN</button>
+    <!-- Side Trigger & Drawer -->
+    <button class="float-side" id="openDrawerBtn" type="button">✦ ASISTEN</button>
 
-    <!-- Side Assistant Drawer -->
-    <div class="scrim" id="sideScrim"></div>
-    <aside class="side-panel" id="sidePanel">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--glass-border);">
+    <div class="backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--line-subtle);">
         <div>
-          <div style="font-weight:800; font-size:15px;">Asisten Pribadi</div>
-          <div style="font-size:11px; color:var(--text-secondary);" id="assistSubLabel">Siap menyusun rencana & catatan</div>
+          <div style="font-weight:800; font-size:15px;">Asisten</div>
+          <div style="font-size:11px; color:var(--text-lo);" id="drawerStatus">Perencana rencana & catatan</div>
         </div>
-        <button class="btn btn-xs" id="btnCloseSide" type="button">✕</button>
+        <button class="btn btn-mini" id="closeDrawerBtn" type="button">✕</button>
       </div>
 
-      <div class="chat-stream" id="chatStream"></div>
+      <div class="msg-list" id="msgList"></div>
 
-      <div style="display:flex; gap:7px; padding-top:10px; border-top:1px solid var(--glass-border);">
-        <input class="field" id="chatInput" type="text" placeholder="Tulis topik, ide, atau rencana..." />
-        <button class="btn btn-accent btn-xs" id="chatSendBtn" type="button">Kirim</button>
+      <div style="display:flex; gap:7px; padding-top:10px; border-top:1px solid var(--line-subtle);">
+        <input class="ctrl" id="msgInput" type="text" placeholder="Ketik ide atau rencana..." />
+        <button class="btn btn-primary btn-mini" id="msgSendBtn" type="button">Kirim</button>
       </div>
     </aside>
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom Dock -->
     <nav class="bottom-dock">
-      <button class="dock-tab active" id="dockUtama" type="button">UTAMA</button>
+      <button class="dock-btn active" id="dockUtama" type="button">UTAMA</button>
       <button class="dock-plus" id="dockPlus" type="button" aria-label="Tambah">+</button>
-      <button class="dock-tab" id="dockProjek" type="button">PROJEK</button>
+      <button class="dock-btn" id="dockProjek" type="button">PROJEK</button>
     </nav>
 
-    <!-- MODAL: ADD PROJECT -->
-    <div class="sheet-overlay" id="modalProj">
-      <div class="sheet-card">
+    <!-- MODAL: NEW PROJECT -->
+    <div class="modal-bg" id="modalNewProj">
+      <div class="modal-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <h3 style="margin:0; font-size:17px;">Projek Baru</h3>
-          <button class="btn btn-xs" id="closeModalProj" type="button">✕</button>
+          <button class="btn btn-mini" id="closeNewProj" type="button">✕</button>
         </div>
-        <form id="formProj">
+        <form id="newProjForm">
           <div style="margin-bottom:12px;">
-            <label class="field-lbl">Judul Projek</label>
-            <input class="field" id="inProjTitle" type="text" required placeholder="Contoh: Rilis Versi 1.0" />
+            <label class="ctrl-label">Nama Projek</label>
+            <input class="ctrl" id="npTitle" type="text" required placeholder="Contoh: Rilis Paket v1.0" />
           </div>
           <div style="margin-bottom:12px;">
-            <label class="field-lbl">Kategori</label>
-            <input class="field" id="inProjCat" type="text" placeholder="Contoh: Rilis, Harian, Target" />
+            <label class="ctrl-label">Kategori</label>
+            <input class="ctrl" id="npCat" type="text" placeholder="Contoh: Rilis, Harian, Target" />
           </div>
           <div style="margin-bottom:14px;">
-            <label class="field-lbl">Daftar Langkah (pisah koma atau baris baru)</label>
-            <textarea class="field" id="inProjSteps" rows="3" placeholder="Cek tampilan, Uji di HP, Finalisasi berkas"></textarea>
+            <label class="ctrl-label">Langkah Awal (pisah koma atau baris baru)</label>
+            <textarea class="ctrl" id="npSteps" rows="3" placeholder="Cek tampilan, Uji di perangkat, Siapkan rilis"></textarea>
           </div>
-          <button class="btn btn-accent" style="width:100%;" type="submit">Simpan Projek</button>
+          <button class="btn btn-primary" style="width:100%;" type="submit">Simpan Projek</button>
         </form>
       </div>
     </div>
 
-    <!-- MODAL: EXTENDED SETTINGS -->
-    <div class="sheet-overlay" id="modalSetting">
-      <div class="sheet-card">
+    <!-- MODAL: SETTINGS -->
+    <div class="modal-bg" id="modalPref">
+      <div class="modal-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <h3 style="margin:0; font-size:17px;">Setting</h3>
-          <button class="btn btn-xs" id="closeModalSetting" type="button">✕</button>
+          <button class="btn btn-mini" id="closePref" type="button">✕</button>
         </div>
 
-        <!-- Tampilan & Kaca -->
-        <div class="cfg-group">
-          <div class="cfg-title">Tampilan & Profil</div>
+        <!-- Profil & Liquid Glass -->
+        <div class="pref-box">
+          <div class="pref-head">Profil & Liquid Glass</div>
           <div style="margin-bottom:10px;">
-            <label class="field-lbl">Foto Profil / Ikon</label>
-            <input class="field" id="cfgAvatar" type="file" accept="image/*" />
+            <label class="ctrl-label">Foto Profil</label>
+            <input class="ctrl" id="pAvatar" type="file" accept="image/*" />
           </div>
-          <div class="cfg-row">
-            <span>Gaya warna</span>
-            <select class="field" id="cfgTheme" style="width:155px;">
-              <option value="deep-glass">Midnight Glass</option>
-              <option value="obsidian">Obsidian Matte</option>
-              <option value="emerald">Emerald Mist</option>
-              <option value="daylight">Daylight Frosted</option>
+          <div style="margin-bottom:10px;">
+            <label class="ctrl-label">Keterangan Header</label>
+            <input class="ctrl" id="pSubtitle" type="text" placeholder="Ruang Kerja Pribadi" />
+          </div>
+          <div class="pref-row">
+            <span>Nuansa warna</span>
+            <select class="ctrl" id="pSkin" style="width:155px;">
+              <option value="default">Crystal Midnight</option>
+              <option value="titanium">Dark Titanium</option>
+              <option value="aurora">Deep Aurora</option>
+              <option value="velvet">Royal Velvet</option>
+              <option value="alabaster">Light Frost</option>
             </select>
           </div>
-          <div class="cfg-row">
-            <span>Efek kaca ringan</span>
-            <input type="checkbox" id="cfgGlass" />
+          <div class="pref-row">
+            <span>Kedalaman efek kaca</span>
+            <select class="ctrl" id="pGlassMode" style="width:155px;">
+              <option value="full">Penuh</option>
+              <option value="lite">Ringan</option>
+              <option value="off">Minimal</option>
+            </select>
           </div>
-          <div class="cfg-row">
-            <span>Getaran sentuh ringan</span>
-            <input type="checkbox" id="cfgHaptic" />
+          <div class="pref-row">
+            <span>Getaran sentuh</span>
+            <input type="checkbox" id="pVib" />
           </div>
         </div>
 
         <!-- Setting Calendar -->
-        <div class="cfg-group">
-          <div class="cfg-title">Setting Calendar</div>
-          <div class="cfg-row">
-            <span>Awal pekan</span>
-            <select class="field" id="cfgCalStart" style="width:155px;">
+        <div class="pref-box">
+          <div class="pref-head">Setting Calendar</div>
+          <div class="pref-row">
+            <span>Hari pertama minggu</span>
+            <select class="ctrl" id="pCalStart" style="width:155px;">
               <option value="1">Senin</option>
               <option value="0">Minggu</option>
             </select>
           </div>
-          <div class="cfg-row">
-            <span>Tandai hari ini</span>
-            <input type="checkbox" id="cfgCalToday" />
+          <div class="pref-row">
+            <span>Sorot tanggal hari ini</span>
+            <input type="checkbox" id="pCalToday" />
           </div>
-          <div class="cfg-row">
-            <span>Tandai tanggal beragenda</span>
-            <input type="checkbox" id="cfgCalDots" />
+          <div class="pref-row">
+            <span>Indikator tanggal beragenda</span>
+            <input type="checkbox" id="pCalDot" />
           </div>
-          <div class="cfg-row">
-            <span>Tampilkan agenda otomatis</span>
-            <input type="checkbox" id="cfgCalAutoAgenda" />
+          <div class="pref-row">
+            <span>Tampilkan daftar agenda</span>
+            <input type="checkbox" id="pCalShowList" />
           </div>
         </div>
 
         <!-- Setting Clock -->
-        <div class="cfg-group">
-          <div class="cfg-title">Setting Clock</div>
-          <div class="cfg-row">
+        <div class="pref-box">
+          <div class="pref-head">Setting Clock</div>
+          <div class="pref-row">
             <span>Format waktu</span>
-            <select class="field" id="cfgClockFmt" style="width:155px;">
+            <select class="ctrl" id="pClkFmt" style="width:155px;">
               <option value="24">24 Jam</option>
               <option value="12">12 Jam (AM/PM)</option>
             </select>
           </div>
-          <div class="cfg-row">
+          <div class="pref-row">
             <span>Tampilkan detik</span>
-            <input type="checkbox" id="cfgClockSec" />
+            <input type="checkbox" id="pClkSec" />
           </div>
-          <div class="cfg-row">
-            <span>Isyarat suara waktu habis</span>
-            <input type="checkbox" id="cfgClockTone" />
+          <div class="pref-row">
+            <span>Bunyi saat waktu habis</span>
+            <input type="checkbox" id="pClkBell" />
           </div>
-          <div class="cfg-row">
-            <span>Durasi fokus (menit)</span>
-            <select class="field" id="cfgFocusMin" style="width:155px;">
+          <div class="pref-row">
+            <span>Durasi sesi fokus</span>
+            <select class="ctrl" id="pFocusLen" style="width:155px;">
               <option value="25">25 Menit</option>
               <option value="45">45 Menit</option>
-              <option value="50">50 Menit</option>
+              <option value="60">60 Menit</option>
             </select>
           </div>
         </div>
 
         <!-- Setting Calculator -->
-        <div class="cfg-group">
-          <div class="cfg-title">Setting Calculator</div>
-          <div class="cfg-row">
-            <span>Jumlah desimal</span>
-            <select class="field" id="cfgCalcDec" style="width:155px;">
+        <div class="pref-box">
+          <div class="pref-head">Setting Calculator</div>
+          <div class="pref-row">
+            <span>Presisi angka desimal</span>
+            <select class="ctrl" id="pCalcDec" style="width:155px;">
               <option value="auto">Otomatis</option>
               <option value="2">2 Desimal</option>
               <option value="4">4 Desimal</option>
             </select>
           </div>
-          <div class="cfg-row">
+          <div class="pref-row">
             <span>Tampilkan rumus hitung</span>
-            <input type="checkbox" id="cfgCalcExpr" />
+            <input type="checkbox" id="pCalcSub" />
           </div>
-          <div class="cfg-row">
+          <div class="pref-row">
             <span>Simpan riwayat hitungan</span>
-            <input type="checkbox" id="cfgCalcHist" />
+            <input type="checkbox" id="pCalcKeep" />
           </div>
         </div>
 
         <!-- Setting Asisten & Data -->
-        <div class="cfg-group">
-          <div class="cfg-title">Setting Asisten & Penyimpanan</div>
-          <div class="cfg-row">
-            <span>Kecepatan respons asisten</span>
-            <select class="field" id="cfgThinkMs" style="width:155px;">
-              <option value="900">Cepat (~0.9 dtk)</option>
-              <option value="1600">Seimbang (~1.6 dtk)</option>
-              <option value="2400">Mendalam (~2.4 dtk)</option>
+        <div class="pref-box">
+          <div class="pref-head">Setting Asisten & Data</div>
+          <div class="pref-row">
+            <span>Waktu respons asisten</span>
+            <select class="ctrl" id="pDelay" style="width:155px;">
+              <option value="1200">Cepat (1.2 dtk)</option>
+              <option value="1900">Normal (1.9 dtk)</option>
+              <option value="2800">Tenang (2.8 dtk)</option>
             </select>
           </div>
-          <div class="cfg-row">
-            <span>Gaya jawaban asisten</span>
-            <select class="field" id="cfgReplyStyle" style="width:155px;">
-              <option value="ringkas">Ringkas & Langsung</option>
-              <option value="terstruktur">Terstruktur Langkah</option>
+          <div class="pref-row">
+            <span>Format jawaban</span>
+            <select class="ctrl" id="pStyle" style="width:155px;">
+              <option value="langkah">Langkah Terstruktur</option>
+              <option value="padat">Padat & Langsung</option>
             </select>
           </div>
-          <div class="cfg-row">
-            <span>Versi Rilis</span>
-            <span style="font-size:12px; font-weight:700; color:var(--accent);">v1.2</span>
+          <div class="pref-row">
+            <span>Versi</span>
+            <span style="font-family:var(--font-num); font-size:12px; font-weight:700; color:var(--accent);">v1.3</span>
           </div>
           <div style="display:flex; gap:8px; margin-top:10px;">
-            <button class="btn btn-xs" id="btnExportJson" type="button" style="flex:1;">Simpan Cadangan</button>
-            <button class="btn btn-del btn-xs" id="btnWipeAll" type="button" style="flex:1;">Reset Data</button>
+            <button class="btn btn-mini" id="exportBtn" type="button" style="flex:1;">Simpan Cadangan</button>
+            <button class="btn btn-alert btn-mini" id="wipeBtn" type="button" style="flex:1;">Reset Data</button>
           </div>
         </div>
       </div>
@@ -1291,881 +1441,877 @@
   </div>
 
   <script>
-    const STORE_KEY = "cccai_vault_v12";
+    const DB_KEY = "cccai_ultra_v13";
 
-    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+    const DEFAULT_PIC = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
         <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0f172a"/>
-            <stop offset="100%" stop-color="#1e293b"/>
-          </linearGradient>
-          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#34d399"/>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#6366f1"/>
           </linearGradient>
         </defs>
-        <rect width="128" height="128" rx="34" fill="url(#bg)"/>
-        <circle cx="64" cy="64" r="42" fill="none" stroke="url(#ring)" stroke-width="3" opacity="0.7"/>
-        <text x="64" y="71" text-anchor="middle" font-size="22" font-weight="800" font-family="sans-serif" fill="#f8fafc" letter-spacing="1">CCC</text>
+        <rect width="128" height="128" rx="32" fill="#090d18"/>
+        <circle cx="64" cy="64" r="42" fill="url(#g1)" opacity="0.22"/>
+        <circle cx="64" cy="64" r="42" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
+        <text x="64" y="71" text-anchor="middle" font-size="22" font-weight="800" font-family="sans-serif" fill="#f8fafc">CCC</text>
       </svg>
     `);
 
-    const baseState = {
-      avatar: DEFAULT_AVATAR,
-      cfg: {
-        theme: "deep-glass",
-        glass: true,
-        haptic: true,
+    const initData = {
+      pic: DEFAULT_PIC,
+      pref: {
+        subtitle: "Ruang Kerja Pribadi",
+        skin: "default",
+        glassMode: "full",
+        vib: true,
         calStart: 1,
         calToday: true,
-        calDots: true,
-        calAutoAgenda: true,
-        clockFmt: "24",
-        clockSec: true,
-        clockTone: true,
-        focusMin: 25,
+        calDot: true,
+        calShowList: true,
+        clkFmt: "24",
+        clkSec: true,
+        clkBell: true,
+        focusLen: 25,
         calcDec: "auto",
-        calcExpr: true,
-        calcHist: true,
-        thinkMs: 1600,
-        replyStyle: "terstruktur"
+        calcSub: true,
+        calcKeep: true,
+        delay: 1900,
+        style: "langkah"
       },
-      agendas: {},
+      events: {},
       calcHistory: [],
       projects: [
         {
-          id: "proj-init",
-          title: "Penyempurnaan Tampilan CCCAI",
+          id: "p-main",
+          title: "Persiapan Rilis CCCAI",
           category: "Rilis",
           steps: [
-            { id: "s-1", title: "Periksa tampilan penuh di layar HP", done: true },
-            { id: "s-2", title: "Uji kalender, jam, dan kalkulator", done: false },
-            { id: "s-3", title: "Bungkus paket instalasi untuk pengguna", done: false }
+            { id: "st-1", title: "Cek tampilan layar penuh di HP", done: true },
+            { id: "st-2", title: "Uji kalender, jam, dan kalkulator", done: false },
+            { id: "st-3", title: "Bungkus paket instalasi untuk pengguna", done: false }
           ]
         }
       ],
-      messages: [
+      chats: [
         {
-          sender: "reply",
-          text: "Halo. Tuliskan rencana, target harian, atau ide yang ingin disusun menjadi langkah kerja."
+          from: "bot",
+          text: "Halo. Tuliskan target, rencana, atau ide yang ingin disusun langkahnya."
         }
       ]
     };
 
-    function readStore() {
+    function loadDb() {
       try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (!raw) return structuredClone(baseState);
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return structuredClone(initData);
         const parsed = JSON.parse(raw);
         return {
-          ...structuredClone(baseState),
+          ...structuredClone(initData),
           ...parsed,
-          cfg: { ...baseState.cfg, ...(parsed.cfg || {}) }
+          pref: { ...initData.pref, ...(parsed.pref || {}) }
         };
       } catch {
-        return structuredClone(baseState);
+        return structuredClone(initData);
       }
     }
 
-    let app = readStore();
+    let db = loadDb();
 
-    function writeStore() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(app));
+    function saveDb() {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
     }
 
-    function ping(msg) {
-      if (app.cfg.haptic && navigator.vibrate) {
-        try { navigator.vibrate(10); } catch {}
+    function toast(msg) {
+      if (db.pref.vib && navigator.vibrate) {
+        try { navigator.vibrate(12); } catch {}
       }
-      const el = document.getElementById("noticePill");
+      const el = document.getElementById("hudToast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(ping._tmr);
-      ping._tmr = setTimeout(() => el.classList.remove("show"), 1900);
+      clearTimeout(toast._id);
+      toast._id = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
-    function esc(s) {
-      return String(s)
+    function esc(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    /* Theme & Profile */
-    function syncVisuals() {
-      document.body.className = "";
-      if (app.cfg.theme && app.cfg.theme !== "deep-glass") {
-        document.body.classList.add(`theme-${app.cfg.theme}`);
-      }
-      if (!app.cfg.glass) {
-        document.body.classList.add("no-glass");
-      }
-      document.getElementById("avatarPreview").src = app.avatar || DEFAULT_AVATAR;
+    function applyAppearance() {
+      const classes = [];
+      if (db.pref.skin && db.pref.skin !== "default") classes.push(`skin-${db.pref.skin}`);
+      if (db.pref.glassMode === "lite") classes.push("glass-lite");
+      if (db.pref.glassMode === "off") classes.push("glass-off");
+      document.body.className = classes.join(" ");
+      document.getElementById("avatarImg").src = db.pic || DEFAULT_PIC;
+      document.getElementById("subBanner").textContent = db.pref.subtitle || "Ruang Kerja Pribadi";
     }
 
-    /* Main Tabs */
-    const pageUtama = document.getElementById("pageUtama");
-    const pageProjek = document.getElementById("pageProjek");
+    /* Bottom Dock Navigation */
+    const viewUtama = document.getElementById("viewUtama");
+    const viewProjek = document.getElementById("viewProjek");
     const dockUtama = document.getElementById("dockUtama");
     const dockProjek = document.getElementById("dockProjek");
 
-    function setMainPage(page) {
-      const utama = page === "utama";
-      pageUtama.classList.toggle("active", utama);
-      pageProjek.classList.toggle("active", !utama);
-      dockUtama.classList.toggle("active", utama);
-      dockProjek.classList.toggle("active", !utama);
-      if (!utama) drawProjects();
+    function openView(name) {
+      const isMain = name === "utama";
+      viewUtama.classList.toggle("active", isMain);
+      viewProjek.classList.toggle("active", !isMain);
+      dockUtama.classList.toggle("active", isMain);
+      dockProjek.classList.toggle("active", !isMain);
+      if (!isMain) renderProj();
     }
 
-    dockUtama.addEventListener("click", () => setMainPage("utama"));
-    dockProjek.addEventListener("click", () => setMainPage("projek"));
+    dockUtama.addEventListener("click", () => openView("utama"));
+    dockProjek.addEventListener("click", () => openView("projek"));
 
     /* 3 Slides */
-    const deckTrack = document.getElementById("deckTrack");
-    const slideBtns = [...document.querySelectorAll(".slide-btn")];
+    const rail = document.getElementById("rail");
+    const segBtns = [...document.querySelectorAll(".seg-btn")];
 
-    function moveSlide(i) {
-      const child = deckTrack.children[i];
-      if (child) deckTrack.scrollTo({ left: child.offsetLeft, behavior: "smooth" });
-      slideBtns.forEach((b, idx) => b.classList.toggle("active", idx === i));
+    function goSlide(idx) {
+      const target = rail.children[idx];
+      if (target) rail.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+      segBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
     }
 
-    slideBtns.forEach((b) => {
-      b.addEventListener("click", () => moveSlide(Number(b.dataset.slideIdx)));
+    segBtns.forEach((b) => {
+      b.addEventListener("click", () => goSlide(Number(b.dataset.s)));
     });
 
-    deckTrack.addEventListener("scroll", () => {
-      const idx = Math.round(deckTrack.scrollLeft / Math.max(1, deckTrack.clientWidth));
-      slideBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+    rail.addEventListener("scroll", () => {
+      const idx = Math.round(rail.scrollLeft / Math.max(1, rail.clientWidth));
+      segBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
     });
 
     /* Calendar */
-    const bootDate = new Date();
-    let curY = bootDate.getFullYear();
-    let curM = bootDate.getMonth();
-    let activeDayKey = toDayKey(bootDate);
+    const todayObj = new Date();
+    let yNow = todayObj.getFullYear();
+    let mNow = todayObj.getMonth();
+    let pickedKey = makeKey(todayObj);
 
-    function toDayKey(d) {
+    function makeKey(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function drawCalendar() {
-      const start = Number(app.cfg.calStart) || 0;
-      const daysShort = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-      const ordered = [...daysShort.slice(start), ...daysShort.slice(0, start)];
+    function renderCal() {
+      const start = Number(db.pref.calStart) || 0;
+      const dows = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      const ordered = [...dows.slice(start), ...dows.slice(0, start)];
 
-      document.getElementById("calWeekdays").innerHTML = ordered
-        .map((d) => `<div class="cal-weekday">${d}</div>`)
+      document.getElementById("calDow").innerHTML = ordered
+        .map((d) => `<div class="cal-dow">${d}</div>`)
         .join("");
 
-      const monthStart = new Date(curY, curM, 1);
-      document.getElementById("calTitleText").textContent = monthStart.toLocaleDateString("id-ID", {
+      const first = new Date(yNow, mNow, 1);
+      document.getElementById("calMonth").textContent = first.toLocaleDateString("id-ID", {
         month: "long",
         year: "numeric"
       });
 
-      const leadingEmpty = (monthStart.getDay() - start + 7) % 7;
-      const totalDays = new Date(curY, curM + 1, 0).getDate();
-      const todayStr = toDayKey(new Date());
+      const pad = (first.getDay() - start + 7) % 7;
+      const days = new Date(yNow, mNow + 1, 0).getDate();
+      const todayKey = makeKey(new Date());
 
-      let cells = "";
-      for (let i = 0; i < leadingEmpty; i++) {
-        cells += `<div class="cal-num-tile empty-slot"></div>`;
-      }
+      let html = "";
+      for (let i = 0; i < pad; i++) html += `<div class="lg-day ghost"></div>`;
 
-      for (let d = 1; d <= totalDays; d++) {
-        const key = `${curY}-${String(curM + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        const isToday = app.cfg.calToday && key === todayStr;
-        const isSelected = key === activeDayKey;
-        const hasAgenda = app.cfg.calDots && Array.isArray(app.agendas[key]) && app.agendas[key].length > 0;
+      for (let d = 1; d <= days; d++) {
+        const key = `${yNow}-${String(mNow + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const isToday = db.pref.calToday && key === todayKey;
+        const isPicked = key === pickedKey;
+        const hasEv = db.pref.calDot && Array.isArray(db.events[key]) && db.events[key].length > 0;
         const cls = [
-          "cal-num-tile",
-          isToday ? "is-today" : "",
-          isSelected ? "is-selected" : "",
-          hasAgenda ? "has-item" : ""
+          "lg-day",
+          isToday ? "today" : "",
+          isPicked ? "picked" : "",
+          hasEv ? "noted" : ""
         ].filter(Boolean).join(" ");
 
-        cells += `<button class="${cls}" data-k="${key}" type="button">${d}</button>`;
+        html += `<button class="${cls}" data-day="${key}" type="button">${d}</button>`;
       }
 
-      const grid = document.getElementById("calDays");
-      grid.innerHTML = cells;
-      grid.querySelectorAll("[data-k]").forEach((btn) => {
+      const grid = document.getElementById("calGrid");
+      grid.innerHTML = html;
+      grid.querySelectorAll("[data-day]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeDayKey = btn.dataset.k;
-          drawCalendar();
-          drawAgendas();
+          pickedKey = btn.dataset.day;
+          renderCal();
+          renderEvents();
         });
       });
 
-      drawAgendas();
+      renderEvents();
     }
 
-    function drawAgendas() {
-      document.getElementById("agendaHeading").textContent = `Agenda · ${activeDayKey}`;
-      const list = app.agendas[activeDayKey] || [];
-      const box = document.getElementById("agendaList");
-
-      if (!app.cfg.calAutoAgenda && !list.length) {
-        box.innerHTML = `<div style="font-size:12px; color:var(--text-secondary);">Pilih tanggal lalu tambah agenda baru.</div>`;
+    function renderEvents() {
+      document.getElementById("agendaTitle").textContent = `Agenda · ${pickedKey}`;
+      const listEl = document.getElementById("agendaItems");
+      if (!db.pref.calShowList) {
+        listEl.innerHTML = `<div style="font-size:12px; color:var(--text-lo);">Daftar agenda disembunyikan di Setting.</div>`;
         return;
       }
-
-      if (!list.length) {
-        box.innerHTML = `<div style="font-size:12px; color:var(--text-secondary);">Belum ada agenda untuk tanggal ini.</div>`;
+      const arr = db.events[pickedKey] || [];
+      if (!arr.length) {
+        listEl.innerHTML = `<div style="font-size:12px; color:var(--text-lo);">Belum ada agenda untuk tanggal ini.</div>`;
         return;
       }
-
-      box.innerHTML = list.map((item, idx) => `
-        <div class="agenda-item">
-          <span>${esc(item)}</span>
-          <button class="btn btn-del btn-xs" data-rm-ag="${idx}" type="button">✕</button>
+      listEl.innerHTML = arr.map((txt, i) => `
+        <div class="event-row">
+          <span>${esc(txt)}</span>
+          <button class="btn btn-alert btn-mini" data-del-ev="${i}" type="button">✕</button>
         </div>
       `).join("");
 
-      box.querySelectorAll("[data-rm-ag]").forEach((btn) => {
+      listEl.querySelectorAll("[data-del-ev]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          app.agendas[activeDayKey].splice(Number(btn.dataset.rmAg), 1);
-          if (!app.agendas[activeDayKey].length) delete app.agendas[activeDayKey];
-          writeStore();
-          drawCalendar();
-          ping("Agenda dihapus");
+          db.events[pickedKey].splice(Number(btn.dataset.delEv), 1);
+          if (!db.events[pickedKey].length) delete db.events[pickedKey];
+          saveDb();
+          renderCal();
+          toast("Agenda dihapus");
         });
       });
     }
 
-    document.getElementById("calPrevBtn").addEventListener("click", () => {
-      curM--;
-      if (curM < 0) { curM = 11; curY--; }
-      drawCalendar();
+    document.getElementById("prevM").addEventListener("click", () => {
+      mNow--;
+      if (mNow < 0) { mNow = 11; yNow--; }
+      renderCal();
     });
 
-    document.getElementById("calNextBtn").addEventListener("click", () => {
-      curM++;
-      if (curM > 11) { curM = 0; curY++; }
-      drawCalendar();
+    document.getElementById("nextM").addEventListener("click", () => {
+      mNow++;
+      if (mNow > 11) { mNow = 0; yNow++; }
+      renderCal();
     });
 
-    document.getElementById("calTodayBtn").addEventListener("click", () => {
+    document.getElementById("goTodayBtn").addEventListener("click", () => {
       const t = new Date();
-      curY = t.getFullYear();
-      curM = t.getMonth();
-      activeDayKey = toDayKey(t);
-      drawCalendar();
+      yNow = t.getFullYear();
+      mNow = t.getMonth();
+      pickedKey = makeKey(t);
+      renderCal();
     });
 
-    document.getElementById("agendaSaveBtn").addEventListener("click", () => {
-      const inp = document.getElementById("agendaInput");
+    document.getElementById("saveAgendaBtn").addEventListener("click", () => {
+      const inp = document.getElementById("agendaTxt");
       const val = inp.value.trim();
       if (!val) return;
-      if (!app.agendas[activeDayKey]) app.agendas[activeDayKey] = [];
-      app.agendas[activeDayKey].push(val);
+      if (!db.events[pickedKey]) db.events[pickedKey] = [];
+      db.events[pickedKey].push(val);
       inp.value = "";
-      writeStore();
-      drawCalendar();
-      ping("Agenda tersimpan");
+      saveDb();
+      renderCal();
+      toast("Agenda tersimpan");
     });
 
     /* Clock */
-    function tickClock() {
+    function renderClock() {
       const now = new Date();
-      document.getElementById("clockMain").textContent = now.toLocaleTimeString("id-ID", {
-        hour12: app.cfg.clockFmt === "12",
+      document.getElementById("clockNow").textContent = now.toLocaleTimeString("id-ID", {
+        hour12: db.pref.clkFmt === "12",
         hour: "2-digit",
         minute: "2-digit",
-        ...(app.cfg.clockSec ? { second: "2-digit" } : {})
+        ...(db.pref.clkSec ? { second: "2-digit" } : {})
       });
-      document.getElementById("clockSubdate").textContent = now.toLocaleDateString("id-ID", {
+      document.getElementById("clockDate").textContent = now.toLocaleDateString("id-ID", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
       });
     }
-    setInterval(tickClock, 500);
-    tickClock();
+    setInterval(renderClock, 500);
+    renderClock();
 
-    // Clock sub-tabs
-    const pillTabs = [...document.querySelectorAll(".pill-tab")];
-    const panels = {
-      sw: document.getElementById("panelSw"),
-      tm: document.getElementById("panelTm"),
-      fc: document.getElementById("panelFc")
+    const modePills = [...document.querySelectorAll(".mode-pill")];
+    const modeBoxes = {
+      sw: document.getElementById("boxSw"),
+      tm: document.getElementById("boxTm"),
+      fc: document.getElementById("boxFc")
     };
 
-    pillTabs.forEach((p) => {
+    modePills.forEach((p) => {
       p.addEventListener("click", () => {
-        const target = p.dataset.clockTab;
-        pillTabs.forEach((x) => x.classList.toggle("active", x === p));
-        Object.entries(panels).forEach(([k, el]) => {
-          el.style.display = k === target ? "block" : "none";
+        const m = p.dataset.m;
+        modePills.forEach((x) => x.classList.toggle("active", x === p));
+        Object.entries(modeBoxes).forEach(([k, box]) => {
+          box.style.display = k === m ? "block" : "none";
         });
       });
     });
 
     // Stopwatch
-    let swMs = 0;
-    let swTimer = null;
-    let laps = [];
+    let swElapsed = 0;
+    let swJob = null;
+    let splits = [];
 
-    function fmtSw(ms) {
+    function fmtChrono(ms) {
       const tenths = Math.floor(ms / 100);
       const t = tenths % 10;
-      const secTotal = Math.floor(tenths / 10);
-      const s = secTotal % 60;
-      const m = Math.floor(secTotal / 60);
+      const totS = Math.floor(tenths / 10);
+      const s = totS % 60;
+      const m = Math.floor(totS / 60);
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${t}`;
     }
 
-    document.getElementById("swToggleBtn").addEventListener("click", (e) => {
-      if (swTimer) {
-        clearInterval(swTimer);
-        swTimer = null;
+    document.getElementById("swStart").addEventListener("click", (e) => {
+      if (swJob) {
+        clearInterval(swJob);
+        swJob = null;
         e.target.textContent = "Lanjut";
       } else {
-        const t0 = performance.now() - swMs;
-        swTimer = setInterval(() => {
-          swMs = performance.now() - t0;
-          document.getElementById("swReadout").textContent = fmtSw(swMs);
+        const base = performance.now() - swElapsed;
+        swJob = setInterval(() => {
+          swElapsed = performance.now() - base;
+          document.getElementById("swOut").textContent = fmtChrono(swElapsed);
         }, 100);
         e.target.textContent = "Jeda";
       }
     });
 
-    document.getElementById("swLapBtn").addEventListener("click", () => {
-      if (!swMs) return;
-      laps.unshift({ n: laps.length + 1, v: fmtSw(swMs) });
-      document.getElementById("swLapBox").innerHTML = laps
-        .map((r) => `<div class="lap-row"><span>Putaran ${r.n}</span><strong>${r.v}</strong></div>`)
+    document.getElementById("swSplit").addEventListener("click", () => {
+      if (!swElapsed) return;
+      splits.unshift({ idx: splits.length + 1, val: fmtChrono(swElapsed) });
+      document.getElementById("swSplits").innerHTML = splits
+        .map((it) => `<div class="split-item"><span>Putaran #${it.idx}</span><strong>${it.val}</strong></div>`)
         .join("");
     });
 
-    document.getElementById("swClearBtn").addEventListener("click", () => {
-      clearInterval(swTimer);
-      swTimer = null;
-      swMs = 0;
-      laps = [];
-      document.getElementById("swReadout").textContent = "00:00.0";
-      document.getElementById("swToggleBtn").textContent = "Mulai";
-      document.getElementById("swLapBox").innerHTML = "";
+    document.getElementById("swReset").addEventListener("click", () => {
+      clearInterval(swJob);
+      swJob = null;
+      swElapsed = 0;
+      splits = [];
+      document.getElementById("swOut").textContent = "00:00.0";
+      document.getElementById("swStart").textContent = "Mulai";
+      document.getElementById("swSplits").innerHTML = "";
     });
 
     // Timer
-    let tmLeft = 300;
-    let tmLoop = null;
+    let tmSecs = 300;
+    let tmJob = null;
 
-    function playTone() {
-      if (!app.cfg.clockTone) return;
+    function chime() {
+      if (!db.pref.clkBell) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        osc.type = "triangle";
-        osc.frequency.value = 740;
-        osc.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 420);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        const o = ctx.createOscillator();
+        o.type = "sine";
+        o.frequency.value = 784;
+        o.connect(ctx.destination);
+        o.start();
+        setTimeout(() => { o.stop(); ctx.close(); }, 400);
       } catch {}
     }
 
-    function drawTimer() {
-      const m = Math.floor(tmLeft / 60);
-      const s = tmLeft % 60;
-      document.getElementById("tmReadout").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    function renderTm() {
+      const m = Math.floor(tmSecs / 60);
+      const s = tmSecs % 60;
+      document.getElementById("tmOut").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
-    function loadTimerInputs() {
-      const m = Math.max(0, Number(document.getElementById("tmMin").value) || 0);
-      const s = Math.min(59, Math.max(0, Number(document.getElementById("tmSec").value) || 0));
-      tmLeft = m * 60 + s;
-      drawTimer();
+    function syncTmInputs() {
+      const m = Math.max(0, Number(document.getElementById("tmM").value) || 0);
+      const s = Math.min(59, Math.max(0, Number(document.getElementById("tmS").value) || 0));
+      tmSecs = m * 60 + s;
+      renderTm();
     }
 
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
+    document.querySelectorAll("[data-sec]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        clearInterval(tmLoop);
-        tmLoop = null;
-        const sec = Number(btn.dataset.preset);
-        document.getElementById("tmMin").value = Math.floor(sec / 60);
-        document.getElementById("tmSec").value = sec % 60;
-        tmLeft = sec;
-        drawTimer();
+        clearInterval(tmJob);
+        tmJob = null;
+        const sec = Number(btn.dataset.sec);
+        document.getElementById("tmM").value = Math.floor(sec / 60);
+        document.getElementById("tmS").value = sec % 60;
+        tmSecs = sec;
+        renderTm();
       });
     });
 
-    document.getElementById("tmMin").addEventListener("change", loadTimerInputs);
-    document.getElementById("tmSec").addEventListener("change", loadTimerInputs);
+    document.getElementById("tmM").addEventListener("change", syncTmInputs);
+    document.getElementById("tmS").addEventListener("change", syncTmInputs);
 
-    document.getElementById("tmRunBtn").addEventListener("click", () => {
-      if (tmLoop) return;
-      if (tmLeft <= 0) loadTimerInputs();
-      if (tmLeft <= 0) return;
-      tmLoop = setInterval(() => {
-        tmLeft--;
-        drawTimer();
-        if (tmLeft <= 0) {
-          clearInterval(tmLoop);
-          tmLoop = null;
-          playTone();
-          ping("Waktu habis");
+    document.getElementById("tmStart").addEventListener("click", () => {
+      if (tmJob) return;
+      if (tmSecs <= 0) syncTmInputs();
+      if (tmSecs <= 0) return;
+      tmJob = setInterval(() => {
+        tmSecs--;
+        renderTm();
+        if (tmSecs <= 0) {
+          clearInterval(tmJob);
+          tmJob = null;
+          chime();
+          toast("Timer selesai");
         }
       }, 1000);
     });
 
-    document.getElementById("tmHoldBtn").addEventListener("click", () => {
-      clearInterval(tmLoop);
-      tmLoop = null;
+    document.getElementById("tmPause").addEventListener("click", () => {
+      clearInterval(tmJob);
+      tmJob = null;
     });
 
-    document.getElementById("tmResetBtn").addEventListener("click", () => {
-      clearInterval(tmLoop);
-      tmLoop = null;
-      loadTimerInputs();
+    document.getElementById("tmReset").addEventListener("click", () => {
+      clearInterval(tmJob);
+      tmJob = null;
+      syncTmInputs();
     });
 
     // Focus Session
-    let fcSec = (Number(app.cfg.focusMin) || 25) * 60;
-    let fcLoop = null;
+    let fcLeft = (Number(db.pref.focusLen) || 25) * 60;
+    let fcJob = null;
 
-    function drawFocus() {
-      const m = Math.floor(fcSec / 60);
-      const s = fcSec % 60;
-      document.getElementById("fcReadout").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    function renderFc() {
+      const m = Math.floor(fcLeft / 60);
+      const s = fcLeft % 60;
+      document.getElementById("fcOut").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
-    function startFocusCountdown(label) {
-      clearInterval(fcLoop);
-      document.getElementById("fcStatus").textContent = label;
-      fcLoop = setInterval(() => {
-        fcSec--;
-        drawFocus();
-        if (fcSec <= 0) {
-          clearInterval(fcLoop);
-          fcLoop = null;
-          playTone();
-          ping("Sesi selesai");
+    function runFc(secs, text) {
+      clearInterval(fcJob);
+      fcLeft = secs;
+      renderFc();
+      document.getElementById("fcHint").textContent = text;
+      fcJob = setInterval(() => {
+        fcLeft--;
+        renderFc();
+        if (fcLeft <= 0) {
+          clearInterval(fcJob);
+          fcJob = null;
+          chime();
+          toast("Sesi selesai");
         }
       }, 1000);
     }
 
-    document.getElementById("fcStartBtn").addEventListener("click", () => {
-      fcSec = (Number(app.cfg.focusMin) || 25) * 60;
-      drawFocus();
-      startFocusCountdown(`Sesi fokus ${app.cfg.focusMin || 25} menit berjalan`);
+    document.getElementById("fcGo").addEventListener("click", () => {
+      const len = Number(db.pref.focusLen) || 25;
+      runFc(len * 60, `Sesi fokus ${len} menit sedang berjalan`);
     });
 
-    document.getElementById("fcBreakBtn").addEventListener("click", () => {
-      fcSec = 5 * 60;
-      drawFocus();
-      startFocusCountdown("Sesi rehat 5 menit berjalan");
+    document.getElementById("fcRest").addEventListener("click", () => {
+      runFc(300, "Sesi rehat 5 menit sedang berjalan");
     });
 
-    document.getElementById("fcResetBtn").addEventListener("click", () => {
-      clearInterval(fcLoop);
-      fcLoop = null;
-      fcSec = (Number(app.cfg.focusMin) || 25) * 60;
-      document.getElementById("fcStatus").textContent = `Sesi kerja terfokus ${app.cfg.focusMin || 25} menit`;
-      drawFocus();
+    document.getElementById("fcStop").addEventListener("click", () => {
+      clearInterval(fcJob);
+      fcJob = null;
+      fcLeft = (Number(db.pref.focusLen) || 25) * 60;
+      renderFc();
+      document.getElementById("fcHint").textContent = "Mode kerja terfokus siap dimulai";
     });
 
     /* Calculator */
-    let exprStr = "";
-    let ansStr = "0";
+    let expr = "";
+    let mainVal = "0";
 
-    function fmtNum(n) {
+    function roundNum(n) {
       if (!Number.isFinite(n)) return "Error";
-      const d = app.cfg.calcDec;
+      const d = db.pref.calcDec;
       if (d === "2") return Number(n.toFixed(2)).toString();
       if (d === "4") return Number(n.toFixed(4)).toString();
       return Number(parseFloat(n.toFixed(8))).toString();
     }
 
-    function drawCalc() {
-      document.getElementById("calcFormula").textContent = app.cfg.calcExpr ? exprStr : "";
-      document.getElementById("calcAnswer").textContent = ansStr;
-      const histBox = document.getElementById("calcHistoryList");
-      if (!app.cfg.calcHist || !app.calcHistory.length) {
-        histBox.innerHTML = "";
+    function renderCalc() {
+      document.getElementById("calcSub").textContent = db.pref.calcSub ? expr : "";
+      document.getElementById("calcMain").textContent = mainVal;
+      const logEl = document.getElementById("calcLog");
+      if (!db.pref.calcKeep || !db.calcHistory.length) {
+        logEl.innerHTML = "";
         return;
       }
-      histBox.innerHTML = app.calcHistory
-        .slice(0, 6)
-        .map((h) => `<div>${esc(h)}</div>`)
-        .join("");
+      logEl.innerHTML = db.calcHistory.slice(0, 6).map((row) => `<div>${esc(row)}</div>`).join("");
     }
 
-    function onKeypad(key) {
-      if (key === "C") {
-        exprStr = "";
-        ansStr = "0";
-      } else if (key === "DEL") {
-        exprStr = exprStr.slice(0, -1);
-        ansStr = exprStr || "0";
-      } else if (key === "SIGN") {
-        const num = parseFloat(ansStr);
+    function pressKey(k) {
+      if (k === "C") {
+        expr = "";
+        mainVal = "0";
+      } else if (k === "DEL") {
+        expr = expr.slice(0, -1);
+        mainVal = expr || "0";
+      } else if (k === "SIGN") {
+        const num = parseFloat(mainVal);
         if (!Number.isNaN(num) && num !== 0) {
-          ansStr = fmtNum(num * -1);
-          exprStr = ansStr;
+          mainVal = roundNum(num * -1);
+          expr = mainVal;
         }
-      } else if (key === "%") {
-        const num = parseFloat(ansStr);
+      } else if (k === "%") {
+        const num = parseFloat(mainVal);
         if (!Number.isNaN(num)) {
-          ansStr = fmtNum(num / 100);
-          exprStr = ansStr;
+          mainVal = roundNum(num / 100);
+          expr = mainVal;
         }
-      } else if (key === "=") {
+      } else if (k === "=") {
         try {
-          const clean = exprStr.replace(/[^0-9+\-*/().]/g, "");
+          const clean = expr.replace(/[^0-9+\-*/().]/g, "");
           if (!clean) return;
-          const result = Function(`"use strict"; return (${clean})`)();
-          const formatted = fmtNum(result);
-          if (app.cfg.calcHist && formatted !== "Error") {
-            app.calcHistory.unshift(`${clean} = ${formatted}`);
-            app.calcHistory = app.calcHistory.slice(0, 20);
-            writeStore();
+          const res = Function(`"use strict"; return (${clean})`)();
+          const out = roundNum(res);
+          if (db.pref.calcKeep && out !== "Error") {
+            db.calcHistory.unshift(`${clean} = ${out}`);
+            db.calcHistory = db.calcHistory.slice(0, 24);
+            saveDb();
           }
-          exprStr = `${clean} =`;
-          ansStr = formatted;
+          expr = `${clean} =`;
+          mainVal = out;
         } catch {
-          ansStr = "Error";
+          mainVal = "Error";
         }
       } else {
-        if (exprStr.endsWith("=")) exprStr = "";
-        exprStr += key;
-        ansStr = exprStr;
+        if (expr.endsWith("=")) expr = "";
+        expr += k;
+        mainVal = expr;
       }
-      drawCalc();
+      renderCalc();
     }
 
-    document.querySelectorAll("#keypadBox .key-btn").forEach((b) => {
-      b.addEventListener("click", () => onKeypad(b.dataset.key));
+    document.querySelectorAll("#numpad .pad-btn").forEach((b) => {
+      b.addEventListener("click", () => pressKey(b.dataset.k));
     });
 
     /* Projects */
-    const modalProj = document.getElementById("modalProj");
+    const modalNewProj = document.getElementById("modalNewProj");
 
-    function openProjSheet() {
-      modalProj.classList.add("open");
-      document.getElementById("inProjTitle").focus();
+    function openNewProj() {
+      modalNewProj.classList.add("open");
+      document.getElementById("npTitle").focus();
     }
 
-    function closeProjSheet() {
-      modalProj.classList.remove("open");
-      document.getElementById("formProj").reset();
+    function closeNewProj() {
+      modalNewProj.classList.remove("open");
+      document.getElementById("newProjForm").reset();
     }
 
-    document.getElementById("dockPlus").addEventListener("click", openProjSheet);
-    document.getElementById("btnNewProjTab").addEventListener("click", openProjSheet);
-    document.getElementById("closeModalProj").addEventListener("click", closeProjSheet);
-    modalProj.addEventListener("click", (e) => {
-      if (e.target === modalProj) closeProjSheet();
+    document.getElementById("dockPlus").addEventListener("click", openNewProj);
+    document.getElementById("addProjTopBtn").addEventListener("click", openNewProj);
+    document.getElementById("closeNewProj").addEventListener("click", closeNewProj);
+    modalNewProj.addEventListener("click", (e) => {
+      if (e.target === modalNewProj) closeNewProj();
     });
 
-    document.getElementById("formProj").addEventListener("submit", (e) => {
+    document.getElementById("newProjForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const title = document.getElementById("inProjTitle").value.trim();
+      const title = document.getElementById("npTitle").value.trim();
       if (!title) return;
-      const category = document.getElementById("inProjCat").value.trim() || "Umum";
-      const steps = document.getElementById("inProjSteps").value
+      const category = document.getElementById("npCat").value.trim() || "Umum";
+      const steps = document.getElementById("npSteps").value
         .split(/[\n,]+/)
         .map((s) => s.trim())
         .filter(Boolean)
         .map((t, i) => ({ id: `${Date.now()}-${i}`, title: t, done: false }));
 
-      app.projects.unshift({
-        id: `p-${Date.now()}`,
+      db.projects.unshift({
+        id: `pr-${Date.now()}`,
         title,
         category,
         steps
       });
-      writeStore();
-      closeProjSheet();
-      setMainPage("projek");
-      ping("Projek tersimpan");
+      saveDb();
+      closeNewProj();
+      openView("projek");
+      toast("Projek disimpan");
     });
 
-    function drawProjects() {
-      const area = document.getElementById("projListArea");
-      if (!app.projects.length) {
-        area.innerHTML = `<div class="proj-card" style="text-align:center; color:var(--text-secondary);">Belum ada projek. Tekan tombol + di bawah untuk memulai.</div>`;
+    function renderProj() {
+      const totalProj = db.projects.length;
+      const allSteps = db.projects.flatMap((p) => p.steps);
+      const doneSteps = allSteps.filter((s) => s.done).length;
+      const overallPct = allSteps.length ? Math.round((doneSteps / allSteps.length) * 100) : 0;
+
+      document.getElementById("projStats").innerHTML = `
+        <div class="stat-glass"><div class="stat-val">${totalProj}</div><div class="stat-lbl">Projek</div></div>
+        <div class="stat-glass"><div class="stat-val">${doneSteps}/${allSteps.length}</div><div class="stat-lbl">Langkah</div></div>
+        <div class="stat-glass"><div class="stat-val">${overallPct}%</div><div class="stat-lbl">Progres</div></div>
+      `;
+
+      const listEl = document.getElementById("projList");
+      if (!db.projects.length) {
+        listEl.innerHTML = `<div class="proj-item-card" style="text-align:center; color:var(--text-lo);">Belum ada projek. Tekan tombol + untuk membuat projek baru.</div>`;
         return;
       }
 
-      area.innerHTML = app.projects.map((p) => {
-        const total = p.steps.length;
-        const done = p.steps.filter((s) => s.done).length;
-        const pct = total ? Math.round((done / total) * 100) : 0;
+      listEl.innerHTML = db.projects.map((p) => {
+        const tot = p.steps.length;
+        const dn = p.steps.filter((s) => s.done).length;
+        const pct = tot ? Math.round((dn / tot) * 100) : 0;
 
-        const rows = p.steps.map((s) => `
-          <div class="checklist-item">
-            <label class="checklist-label">
-              <input type="checkbox" ${s.done ? "checked" : ""} data-pid="${p.id}" data-sid="${s.id}" />
-              <span class="${s.done ? "done-text" : ""}">${esc(s.title)}</span>
+        const stepHtml = p.steps.map((s) => `
+          <div class="step-line">
+            <label class="step-check">
+              <input type="checkbox" ${s.done ? "checked" : ""} data-p="${p.id}" data-s="${s.id}" />
+              <span class="${s.done ? "step-done" : ""}">${esc(s.title)}</span>
             </label>
-            <button class="btn btn-del btn-xs" data-del-step="${p.id}|${s.id}" type="button">✕</button>
+            <button class="btn btn-alert btn-mini" data-rm-step="${p.id}|${s.id}" type="button">✕</button>
           </div>
         `).join("");
 
         return `
-          <article class="proj-card">
+          <article class="proj-item-card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
                 <div style="font-size:16px; font-weight:800;">${esc(p.title)}</div>
-                <small style="color:var(--text-secondary);">${esc(p.category)} · ${done}/${total} selesai (${pct}%)</small>
+                <small style="color:var(--text-lo);">${esc(p.category)} · ${dn}/${tot} langkah (${pct}%)</small>
               </div>
-              <span style="font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent);">
-                ${pct === 100 && total > 0 ? "Tuntas" : "Berjalan"}
+              <span style="font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; background:var(--accent-glow); color:var(--accent);">
+                ${pct === 100 && tot > 0 ? "Tuntas" : "Aktif"}
               </span>
             </div>
-            <div class="meter-track"><div class="meter-fill" style="width:${pct}%"></div></div>
-            <div>${rows}</div>
+            <div class="prog-rail"><div class="prog-bar" style="width:${pct}%"></div></div>
+            <div>${stepHtml}</div>
             <div style="display:flex; gap:6px; margin-top:10px;">
-              <input class="field" style="padding:8px 10px; font-size:12px;" placeholder="Langkah berikutnya..." data-step-in="${p.id}" />
-              <button class="btn btn-xs" data-step-add="${p.id}" type="button">+</button>
-              <button class="btn btn-del btn-xs" data-del-proj="${p.id}" type="button">Hapus</button>
+              <input class="ctrl" style="padding:8px 11px; font-size:12px;" placeholder="Tambah langkah..." data-add-in="${p.id}" />
+              <button class="btn btn-mini" data-add-ok="${p.id}" type="button">+</button>
+              <button class="btn btn-alert btn-mini" data-del-p="${p.id}" type="button">Hapus</button>
             </div>
           </article>
         `;
       }).join("");
 
-      area.querySelectorAll('input[type="checkbox"][data-pid]').forEach((cb) => {
+      listEl.querySelectorAll('input[type="checkbox"][data-p]').forEach((cb) => {
         cb.addEventListener("change", () => {
-          const pr = app.projects.find((x) => x.id === cb.dataset.pid);
-          const st = pr?.steps.find((y) => y.id === cb.dataset.sid);
+          const pr = db.projects.find((x) => x.id === cb.dataset.p);
+          const st = pr?.steps.find((y) => y.id === cb.dataset.s);
           if (st) {
             st.done = cb.checked;
-            writeStore();
-            drawProjects();
+            saveDb();
+            renderProj();
           }
         });
       });
 
-      area.querySelectorAll("[data-del-step]").forEach((btn) => {
+      listEl.querySelectorAll("[data-rm-step]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const [pid, sid] = btn.dataset.delStep.split("|");
-          const pr = app.projects.find((x) => x.id === pid);
+          const [pid, sid] = btn.dataset.rmStep.split("|");
+          const pr = db.projects.find((x) => x.id === pid);
           if (pr) {
             pr.steps = pr.steps.filter((s) => s.id !== sid);
-            writeStore();
-            drawProjects();
+            saveDb();
+            renderProj();
           }
         });
       });
 
-      area.querySelectorAll("[data-step-add]").forEach((btn) => {
+      listEl.querySelectorAll("[data-add-ok]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const pid = btn.dataset.stepAdd;
-          const inp = area.querySelector(`[data-step-in="${pid}"]`);
-          const txt = inp?.value.trim();
-          if (!txt) return;
-          const pr = app.projects.find((x) => x.id === pid);
+          const pid = btn.dataset.addOk;
+          const inp = listEl.querySelector(`[data-add-in="${pid}"]`);
+          const val = inp?.value.trim();
+          if (!val) return;
+          const pr = db.projects.find((x) => x.id === pid);
           if (pr) {
-            pr.steps.push({ id: `s-${Date.now()}`, title: txt, done: false });
-            writeStore();
-            drawProjects();
+            pr.steps.push({ id: `st-${Date.now()}`, title: val, done: false });
+            saveDb();
+            renderProj();
           }
         });
       });
 
-      area.querySelectorAll("[data-del-proj]").forEach((btn) => {
+      listEl.querySelectorAll("[data-del-p]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          app.projects = app.projects.filter((x) => x.id !== btn.dataset.delProj);
-          writeStore();
-          drawProjects();
-          ping("Projek dihapus");
+          db.projects = db.projects.filter((x) => x.id !== btn.dataset.delP);
+          saveDb();
+          renderProj();
+          toast("Projek dihapus");
         });
       });
     }
 
-    /* Side Assistant with Thoughtful Delay */
-    const sidePanel = document.getElementById("sidePanel");
-    const sideScrim = document.getElementById("sideScrim");
-    let isThinking = false;
+    /* Drawer Assistant with Deliberate Thinking Pause */
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    let busyReply = false;
 
-    function toggleSide(open) {
-      sidePanel.classList.toggle("open", open);
-      sideScrim.classList.toggle("open", open);
-      if (open) drawChat();
+    function toggleDrawer(open) {
+      drawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+      if (open) renderMsgs();
     }
 
-    document.getElementById("btnOpenSide").addEventListener("click", () => toggleSide(true));
-    document.getElementById("btnCloseSide").addEventListener("click", () => toggleSide(false));
-    sideScrim.addEventListener("click", () => toggleSide(false));
+    document.getElementById("openDrawerBtn").addEventListener("click", () => toggleDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
+    drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
 
-    function drawChat(showThinking = false) {
-      const box = document.getElementById("chatStream");
-      const items = app.messages.map((m) =>
-        `<div class="msg-bubble ${m.sender}">${esc(m.text)}</div>`
-      );
-      if (showThinking) {
-        items.push(`
-          <div class="msg-bubble reply" id="thinkingBubble">
-            <div style="font-size:11px; color:var(--text-secondary); margin-bottom:4px;">Sedang menyusun...</div>
-            <div class="thinking-dots"><span></span><span></span><span></span></div>
+    function renderMsgs(thinking = false) {
+      const box = document.getElementById("msgList");
+      const out = db.chats.map((c) => `<div class="bubble ${c.from}">${esc(c.text)}</div>`);
+      if (thinking) {
+        out.push(`
+          <div class="bubble bot">
+            <div style="font-size:11px; color:var(--text-lo); margin-bottom:4px;">Sedang menyusun jawaban...</div>
+            <div class="pulse-row"><span></span><span></span><span></span></div>
           </div>
         `);
       }
-      box.innerHTML = items.join("");
+      box.innerHTML = out.join("");
       box.scrollTop = box.scrollHeight;
     }
 
-    function craftReply(topic) {
-      const clean = topic.trim();
-      if (app.cfg.replyStyle === "ringkas") {
-        return `Fokus utama untuk "${clean}": tetapkan target akhir hari ini, selesaikan satu langkah inti dulu, lalu catat hasilnya di agenda atau projek.`;
+    function composeAnswer(raw) {
+      const q = raw.trim();
+      if (db.pref.style === "padat") {
+        return `Inti untuk "${q}": tentukan target terdekat, kerjakan 1 langkah paling penting sekarang, lalu catat progresnya di projek.`;
       }
       return [
-        `Rancangan untuk "${clean}":`,
-        `1. Tetapkan hasil akhir yang jelas dan terukur.`,
-        `2. Bagi menjadi 3 bagian kecil agar mudah diselesaikan satu per satu.`,
-        `3. Jadwalkan waktu eksekusi di tab Calendar atau masukkan ke daftar Projek.`
+        `Susunan langkah untuk "${q}":`,
+        `1. Tentukan target akhir yang jelas dan terukur.`,
+        `2. Pecah menjadi 3 langkah kecil agar mudah dieksekusi.`,
+        `3. Catat jadwalnya di Calendar atau masukkan ke Projek.`
       ].join("\n");
     }
 
-    function sendChat() {
-      if (isThinking) return;
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text) return;
+    function submitMsg() {
+      if (busyReply) return;
+      const inp = document.getElementById("msgInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
 
-      isThinking = true;
-      app.messages.push({ sender: "user", text });
+      busyReply = true;
+      db.chats.push({ from: "me", text: txt });
       inp.value = "";
-      writeStore();
-      drawChat(true);
+      saveDb();
+      renderMsgs(true);
 
-      const delay = Number(app.cfg.thinkMs) || 1600;
+      const waitMs = Number(db.pref.delay) || 1900;
       setTimeout(() => {
-        const replyText = craftReply(text);
-        app.messages.push({ sender: "reply", text: replyText });
-        writeStore();
-        isThinking = false;
-        drawChat(false);
-      }, delay);
+        db.chats.push({ from: "bot", text: composeAnswer(txt) });
+        saveDb();
+        busyReply = false;
+        renderMsgs(false);
+      }, waitMs);
     }
 
-    document.getElementById("chatSendBtn").addEventListener("click", sendChat);
-    document.getElementById("chatInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendChat();
+    document.getElementById("msgSendBtn").addEventListener("click", submitMsg);
+    document.getElementById("msgInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitMsg();
     });
 
-    /* Settings */
-    const modalSetting = document.getElementById("modalSetting");
+    /* Settings Modal */
+    const modalPref = document.getElementById("modalPref");
 
-    function fillSettingsForm() {
-      const c = app.cfg;
-      document.getElementById("cfgTheme").value = c.theme || "deep-glass";
-      document.getElementById("cfgGlass").checked = !!c.glass;
-      document.getElementById("cfgHaptic").checked = !!c.haptic;
-      document.getElementById("cfgCalStart").value = String(c.calStart);
-      document.getElementById("cfgCalToday").checked = !!c.calToday;
-      document.getElementById("cfgCalDots").checked = !!c.calDots;
-      document.getElementById("cfgCalAutoAgenda").checked = !!c.calAutoAgenda;
-      document.getElementById("cfgClockFmt").value = c.clockFmt || "24";
-      document.getElementById("cfgClockSec").checked = !!c.clockSec;
-      document.getElementById("cfgClockTone").checked = !!c.clockTone;
-      document.getElementById("cfgFocusMin").value = String(c.focusMin || 25);
-      document.getElementById("cfgCalcDec").value = c.calcDec || "auto";
-      document.getElementById("cfgCalcExpr").checked = !!c.calcExpr;
-      document.getElementById("cfgCalcHist").checked = !!c.calcHist;
-      document.getElementById("cfgThinkMs").value = String(c.thinkMs || 1600);
-      document.getElementById("cfgReplyStyle").value = c.replyStyle || "terstruktur";
+    function loadPrefForm() {
+      const p = db.pref;
+      document.getElementById("pSubtitle").value = p.subtitle || "Ruang Kerja Pribadi";
+      document.getElementById("pSkin").value = p.skin || "default";
+      document.getElementById("pGlassMode").value = p.glassMode || "full";
+      document.getElementById("pVib").checked = !!p.vib;
+      document.getElementById("pCalStart").value = String(p.calStart);
+      document.getElementById("pCalToday").checked = !!p.calToday;
+      document.getElementById("pCalDot").checked = !!p.calDot;
+      document.getElementById("pCalShowList").checked = !!p.calShowList;
+      document.getElementById("pClkFmt").value = p.clkFmt || "24";
+      document.getElementById("pClkSec").checked = !!p.clkSec;
+      document.getElementById("pClkBell").checked = !!p.clkBell;
+      document.getElementById("pFocusLen").value = String(p.focusLen || 25);
+      document.getElementById("pCalcDec").value = p.calcDec || "auto";
+      document.getElementById("pCalcSub").checked = !!p.calcSub;
+      document.getElementById("pCalcKeep").checked = !!p.calcKeep;
+      document.getElementById("pDelay").value = String(p.delay || 1900);
+      document.getElementById("pStyle").value = p.style || "langkah";
     }
 
-    document.getElementById("btnOpenSetting").addEventListener("click", () => {
-      fillSettingsForm();
-      modalSetting.classList.add("open");
+    document.getElementById("openPrefBtn").addEventListener("click", () => {
+      loadPrefForm();
+      modalPref.classList.add("open");
     });
 
-    document.getElementById("closeModalSetting").addEventListener("click", () => {
-      modalSetting.classList.remove("open");
+    document.getElementById("closePref").addEventListener("click", () => {
+      modalPref.classList.remove("open");
     });
 
-    modalSetting.addEventListener("click", (e) => {
-      if (e.target === modalSetting) modalSetting.classList.remove("open");
+    modalPref.addEventListener("click", (e) => {
+      if (e.target === modalPref) modalPref.classList.remove("open");
     });
 
-    function connectSetting(id, prop, mapFn = (v) => v) {
+    function bindPref(id, key, cast = (v) => v) {
       const el = document.getElementById(id);
       const ev = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
       el.addEventListener(ev, () => {
         const val = el.type === "checkbox" ? el.checked : el.value;
-        app.cfg[prop] = mapFn(val);
-        if (prop === "focusMin") {
-          fcSec = Number(val) * 60;
-          drawFocus();
+        db.pref[key] = cast(val);
+        if (key === "focusLen") {
+          fcLeft = Number(val) * 60;
+          renderFc();
         }
-        writeStore();
-        syncVisuals();
-        drawCalendar();
-        tickClock();
-        drawCalc();
+        saveDb();
+        applyAppearance();
+        renderCal();
+        renderClock();
+        renderCalc();
       });
     }
 
-    connectSetting("cfgTheme", "theme");
-    connectSetting("cfgGlass", "glass");
-    connectSetting("cfgHaptic", "haptic");
-    connectSetting("cfgCalStart", "calStart", Number);
-    connectSetting("cfgCalToday", "calToday");
-    connectSetting("cfgCalDots", "calDots");
-    connectSetting("cfgCalAutoAgenda", "calAutoAgenda");
-    connectSetting("cfgClockFmt", "clockFmt");
-    connectSetting("cfgClockSec", "clockSec");
-    connectSetting("cfgClockTone", "clockTone");
-    connectSetting("cfgFocusMin", "focusMin", Number);
-    connectSetting("cfgCalcDec", "calcDec");
-    connectSetting("cfgCalcExpr", "calcExpr");
-    connectSetting("cfgCalcHist", "calcHist");
-    connectSetting("cfgThinkMs", "thinkMs", Number);
-    connectSetting("cfgReplyStyle", "replyStyle");
+    bindPref("pSubtitle", "subtitle");
+    bindPref("pSkin", "skin");
+    bindPref("pGlassMode", "glassMode");
+    bindPref("pVib", "vib");
+    bindPref("pCalStart", "calStart", Number);
+    bindPref("pCalToday", "calToday");
+    bindPref("pCalDot", "calDot");
+    bindPref("pCalShowList", "calShowList");
+    bindPref("pClkFmt", "clkFmt");
+    bindPref("pClkSec", "clkSec");
+    bindPref("pClkBell", "clkBell");
+    bindPref("pFocusLen", "focusLen", Number);
+    bindPref("pCalcDec", "calcDec");
+    bindPref("pCalcSub", "calcSub");
+    bindPref("pCalcKeep", "calcKeep");
+    bindPref("pDelay", "delay", Number);
+    bindPref("pStyle", "style");
 
-    document.getElementById("cfgAvatar").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const fr = new FileReader();
-      fr.onload = () => {
-        app.avatar = fr.result;
-        writeStore();
-        syncVisuals();
-        ping("Foto profil diperbarui");
+    document.getElementById("pAvatar").addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        db.pic = r.result;
+        saveDb();
+        applyAppearance();
+        toast("Foto profil diperbarui");
       };
-      fr.readAsDataURL(file);
+      r.readAsDataURL(f);
     });
 
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(app, null, 2)], { type: "application/json" });
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `cccai-cadangan-${toDayKey(new Date())}.json`;
+      a.download = `cccai-cadangan-${makeKey(new Date())}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      ping("Cadangan disimpan");
+      toast("Cadangan diunduh");
     });
 
-    document.getElementById("btnWipeAll").addEventListener("click", () => {
-      if (!confirm("Hapus seluruh data dan setelan ke kondisi awal?")) return;
-      app = structuredClone(baseState);
-      writeStore();
-      syncVisuals();
-      fillSettingsForm();
-      drawCalendar();
-      drawCalc();
-      drawProjects();
-      drawChat();
-      ping("Data direset");
+    document.getElementById("wipeBtn").addEventListener("click", () => {
+      if (!confirm("Reset semua data dan setting ke awal?")) return;
+      db = structuredClone(initData);
+      saveDb();
+      applyAppearance();
+      loadPrefForm();
+      renderCal();
+      renderCalc();
+      renderProj();
+      renderMsgs();
+      toast("Data direset");
     });
 
-    /* Start */
-    syncVisuals();
-    drawCalendar();
-    drawFocus();
-    drawCalc();
-    drawProjects();
+    /* Boot */
+    applyAppearance();
+    renderCal();
+    renderFc();
+    renderCalc();
+    renderProj();
   </script>
 </body>
 </html>
