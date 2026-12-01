@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>CCC — Calendar, Calculator, Clock</title>
+  <style>
+    :root {
+      --bg-app: #0b0f19;
+      --bg-card: #131b2e;
+      --bg-card-2: #1a243d;
+      --bg-input: #0e1424;
+      --text-main: #f3f6fc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --nav-h: 72px;
+      --top-h: 64px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.light-theme {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-2: #e2e8f0;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+      background: var(--bg-app);
+    }
+
+    /* Top Header */
+    .top-bar {
+      height: var(--top-h);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Viewport */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      padding-bottom: calc(var(--nav-h) + 20px);
+      scroll-behavior: smooth;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Switcher inside UTAMA */
+    .slide-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .slide-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .slide-tab.active {
+      background: var(--accent);
+      color: #06101c;
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      gap: 12px;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-day.muted {
+      opacity: 0.32;
+    }
+
+    .cal-day.today {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .cal-day.selected {
+      background: var(--accent);
+      color: #06101c;
+      font-weight: 800;
+    }
+
+    .cal-day.has-note::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--warning);
+      position: absolute;
+      bottom: 5px;
+    }
+
+    .cal-day.selected.has-note::after {
+      background: #06101c;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .note-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    /* Clock */
+    .clock-display {
+      text-align: center;
+      padding: 12px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .clock-time {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .clock-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .sub-pill-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sub-pill {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-pill.active {
+      background: var(--accent-2);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-card-2);
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101c;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .lap-list {
+      margin-top: 10px;
+      max-height: 110px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Calculator */
+    .calc-screen {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: right;
+      margin-bottom: 12px;
+    }
+
+    .calc-expr {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      word-break: break-all;
+    }
+
+    .calc-res {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .calc-key {
+      padding: 14px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .calc-key.op {
+      color: var(--accent);
+    }
+
+    .calc-key.eq {
+      background: var(--accent);
+      color: #06101c;
+    }
+
+    /* Projects */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .project-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      color: var(--accent);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.2s ease;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+
+    .task-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--success);
+    }
+
+    .task-done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Forms & Inputs */
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      height: var(--nav-h);
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 16px;
+      z-index: 25;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .fab-plus {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text-main);
+      color: var(--bg-app);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transform: translateY(-10px);
+    }
+
+    /* Floating AI Trigger & Side Drawer */
+    .ai-fab {
+      position: fixed;
+      right: max(14px, calc(50% - 256px));
+      bottom: calc(var(--nav-h) + 18px);
+      z-index: 24;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 15px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101c;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .ai-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(370px, 92vw);
+      height: 100dvh;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      z-index: 45;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+    }
+
+    .ai-drawer.open {
+      transform: translateX(0);
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .ai-bubble {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .ai-bubble.user {
+      background: var(--accent);
+      color: #06101c;
+      align-self: flex-end;
+      font-weight: 600;
+      max-width: 85%;
+    }
+
+    .ai-bubble.bot {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      align-self: flex-start;
+      max-width: 92%;
+    }
+
+    /* Modal / Settings Sheet */
+    .modal-sheet {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-sheet.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .setting-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+      background: var(--bg-input);
+    }
+
+    .setting-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--text-main);
+      color: var(--bg-app);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-box">
+        <img id="appAvatarImg" class="profile-avatar" alt="Foto Profil CCC" />
+        <div class="brand-titles">
+          <div class="brand-name">CCC</div>
+          <div class="brand-sub">Calendar · Calculator · Clock</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="openSettingsBtn" type="button">⚙ Setting</button>
+    </header>
+
+    <div class="toast" id="toastBox"></div>
+
+    <!-- Main View Area -->
+    <main class="main-content">
+      <!-- VIEW 1: UTAMA (3 SLIDES) -->
+      <section class="view-panel active" id="viewUtama">
+        <div class="slide-tabs" role="tablist">
+          <button class="slide-tab active" data-slide="0" type="button">📅 Calendar</button>
+          <button class="slide-tab" data-slide="1" type="button">⏱ Clock</button>
+          <button class="slide-tab" data-slide="2" type="button">🧮 Calculator</button>
+        </div>
+
+        <div class="carousel-track" id="carouselTrack">
+          <!-- SLIDE 1: CALENDAR -->
+          <div class="slide-card" data-slide-index="0">
+            <div class="cal-header">
+              <button class="btn btn-sm" id="prevMonthBtn" type="button">◀</button>
+              <div class="cal-month-title" id="calMonthLabel">Bulan Tahun</div>
+              <button class="btn btn-sm" id="nextMonthBtn" type="button">▶</button>
+            </div>
+            <div class="cal-grid" id="calDowRow"></div>
+            <div class="cal-grid" id="calDaysGrid" style="margin-top:6px;"></div>
+
+            <div class="note-box">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:13px;" id="selectedDateLabel">Catatan Tanggal</strong>
+                <button class="btn btn-sm" id="jumpTodayBtn" type="button">Hari Ini</button>
+              </div>
+              <div class="note-list" id="dayNotesList"></div>
+              <div style="display:flex; gap:8px;">
+                <input class="input" id="newNoteInput" type="text" placeholder="Tulis catatan di tanggal ini..." />
+                <button class="btn btn-primary btn-sm" id="addNoteBtn" type="button">Simpan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 2: CLOCK -->
+          <div class="slide-card" data-slide-index="1">
+            <div class="clock-display">
+              <div class="clock-time" id="liveClockTime">00:00:00</div>
+              <div class="clock-date" id="liveClockDate">Hari, Tanggal</div>
+            </div>
+
+            <div class="sub-pill-row">
+              <button class="sub-pill active" id="modeStopwatchBtn" type="button">Stopwatch</button>
+              <button class="sub-pill" id="modeTimerBtn" type="button">Timer</button>
+            </div>
+
+            <!-- Stopwatch Box -->
+            <div id="stopwatchPanel">
+              <div class="timer-readout" id="swDisplay">00:00.0</div>
+              <div class="btn-row">
+                <button class="btn btn-success" id="swStartBtn" type="button">Mulai</button>
+                <button class="btn" id="swLapBtn" type="button">Lap</button>
+                <button class="btn btn-danger" id="swResetBtn" type="button">Reset</button>
+              </div>
+              <div class="lap-list" id="swLapList"></div>
+            </div>
+
+            <!-- Timer Box -->
+            <div id="timerPanel" style="display:none;">
+              <div style="display:flex; gap:8px; justify-content:center; margin-bottom:8px;">
+                <input class="input" id="timerMinInput" type="number" min="0" max="999" value="5" style="width:82px; text-align:center;" />
+                <span style="align-self:center; font-size:12px; color:var(--text-muted);">menit</span>
+                <input class="input" id="timerSecInput" type="number" min="0" max="59" value="0" style="width:82px; text-align:center;" />
+                <span style="align-self:center; font-size:12px; color:var(--text-muted);">detik</span>
+              </div>
+              <div class="timer-readout" id="timerDisplay">05:00</div>
+              <div class="btn-row">
+                <button class="btn btn-success" id="tmStartBtn" type="button">Mulai</button>
+                <button class="btn" id="tmPauseBtn" type="button">Jeda</button>
+                <button class="btn btn-danger" id="tmResetBtn" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 3: CALCULATOR -->
+          <div class="slide-card" data-slide-index="2">
+            <div class="calc-screen">
+              <div class="calc-expr" id="calcExpr"></div>
+              <div class="calc-res" id="calcRes">0</div>
+            </div>
+            <div class="calc-grid" id="calcPad">
+              <button class="calc-key op" data-k="C" type="button">C</button>
+              <button class="calc-key op" data-k="DEL" type="button">⌫</button>
+              <button class="calc-key op" data-k="%" type="button">%</button>
+              <button class="calc-key op" data-k="/" type="button">÷</button>
+
+              <button class="calc-key" data-k="7" type="button">7</button>
+              <button class="calc-key" data-k="8" type="button">8</button>
+              <button class="calc-key" data-k="9" type="button">9</button>
+              <button class="calc-key op" data-k="*" type="button">×</button>
+
+              <button class="calc-key" data-k="4" type="button">4</button>
+              <button class="calc-key" data-k="5" type="button">5</button>
+              <button class="calc-key" data-k="6" type="button">6</button>
+              <button class="calc-key op" data-k="-" type="button">−</button>
+
+              <button class="calc-key" data-k="1" type="button">1</button>
+              <button class="calc-key" data-k="2" type="button">2</button>
+              <button class="calc-key" data-k="3" type="button">3</button>
+              <button class="calc-key op" data-k="+" type="button">+</button>
+
+              <button class="calc-key" data-k="00" type="button">00</button>
+              <button class="calc-key" data-k="0" type="button">0</button>
+              <button class="calc-key" data-k="." type="button">.</button>
+              <button class="calc-key eq" data-k="=" type="button">=</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PROJEK -->
+      <section class="view-panel" id="viewProjek">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0; font-size:18px;">Daftar Projek</h2>
+            <small style="color:var(--text-muted);">Kelola progres & checklist tugas</small>
+          </div>
+          <button class="btn btn-primary btn-sm" id="openAddProjectFromTab" type="button">+ Projek</button>
+        </div>
+        <div id="projectsContainer"></div>
+      </section>
+    </main>
+
+    <!-- Floating Side AI Button -->
+    <button class="ai-fab" id="openAiBtn" type="button">✦ AI</button>
+
+    <!-- AI Side Drawer -->
+    <div class="drawer-backdrop" id="aiBackdrop"></div>
+    <aside class="ai-drawer" id="aiDrawer" aria-label="Asisten AI CCC">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <div>
+          <strong>Asisten AI CCC</strong>
+          <div style="font-size:11px; color:var(--text-muted);" id="aiModeLabel">Mode Lokal (Tanpa API)</div>
+        </div>
+        <button class="btn btn-sm" id="closeAiBtn" type="button">✕</button>
+      </div>
+
+      <div class="ai-messages" id="aiMessages"></div>
+
+      <div style="display:flex; gap:6px; padding-top:8px; border-top:1px solid var(--border);">
+        <input class="input" id="aiPromptInput" type="text" placeholder="Minta pecah tugas projek / ide catatan..." />
+        <button class="btn btn-primary btn-sm" id="aiSendBtn" type="button">Kirim</button>
+      </div>
+    </aside>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="navUtama" type="button">
+        <span>UTAMA</span>
+      </button>
+      <button class="fab-plus" id="fabPlusBtn" type="button" aria-label="Tambah Projek Baru">+</button>
+      <button class="nav-btn" id="navProjek" type="button">
+        <span>PROJEK</span>
+      </button>
+    </nav>
+
+    <!-- MODAL 1: ADD PROJECT (+) -->
+    <div class="modal-sheet" id="addProjectModal">
+      <div class="modal-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="margin:0;">Buat Projek Baru</h3>
+          <button class="btn btn-sm" id="closeAddProjectModal" type="button">✕</button>
+        </div>
+        <form id="addProjectForm">
+          <div class="field-group">
+            <label class="field-label">Nama Projek</label>
+            <input class="input" id="projNameInput" type="text" required placeholder="Contoh: Rilis APK CCC v1.0" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Kategori / Catatan Singkat</label>
+            <input class="input" id="projCatInput" type="text" placeholder="Contoh: Utilitas, Rilis, Belajar" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Daftar Tugas Awal (pisahkan dengan koma atau baris baru)</label>
+            <textarea class="textarea" id="projTasksInput" rows="3" placeholder="Cek tampilan slide, Test di HP, Build APK signed"></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" type="submit">Simpan Projek</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 2: MODULAR SETTINGS -->
+    <div class="modal-sheet" id="settingsModal">
+      <div class="modal-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="margin:0;">Setting CCC</h3>
+          <button class="btn btn-sm" id="closeSettingsBtn" type="button">✕</button>
+        </div>
+
+        <!-- Setting Calendar -->
+        <div class="setting-section">
+          <div class="setting-section-title">📅 Setting Calendar</div>
+          <div class="setting-row">
+            <span>Hari pertama minggu</span>
+            <select class="select" id="setCalStartDay" style="width:130px;">
+              <option value="1">Senin</option>
+              <option value="0">Minggu</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>Sorot tanggal hari ini</span>
+            <input type="checkbox" id="setCalHighlightToday" />
+          </div>
+          <div class="setting-row">
+            <span>Tandai tanggal bernota</span>
+            <input type="checkbox" id="setCalMarkNotes" />
+          </div>
+        </div>
+
+        <!-- Setting Clock -->
+        <div class="setting-section">
+          <div class="setting-section-title">⏱ Setting Clock</div>
+          <div class="setting-row">
+            <span>Format jam</span>
+            <select class="select" id="setClockFormat" style="width:130px;">
+              <option value="24">24 Jam</option>
+              <option value="12">12 Jam (AM/PM)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>Tampilkan detik</span>
+            <input type="checkbox" id="setClockShowSec" />
+          </div>
+          <div class="setting-row">
+            <span>Bunyi saat Timer selesai</span>
+            <input type="checkbox" id="setClockSound" />
+          </div>
+        </div>
+
+        <!-- Setting Calculator -->
+        <div class="setting-section">
+          <div class="setting-section-title">🧮 Setting Calculator</div>
+          <div class="setting-row">
+            <span>Presisi desimal</span>
+            <select class="select" id="setCalcDecimals" style="width:130px;">
+              <option value="auto">Otomatis</option>
+              <option value="2">2 Desimal</option>
+              <option value="4">4 Desimal</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>Tampilkan ekspresi hitung</span>
+            <input type="checkbox" id="setCalcShowExpr" />
+          </div>
+        </div>
+
+        <!-- Setting Profil, AI & Umum -->
+        <div class="setting-section">
+          <div class="setting-section-title">🖼 Profil, AI & Umum</div>
+          <div class="field-group">
+            <label class="field-label">Foto Profil / Ikon Kustom (agar tidak kaku)</label>
+            <input class="input" id="setAvatarFile" type="file" accept="image/*" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">API Key AI (Opsional — disimpan lokal di HP)</label>
+            <input class="input" id="setAiApiKey" type="password" placeholder="Kosongkan untuk pakai Asisten Lokal" />
+          </div>
+          <div class="setting-row">
+            <span>Tema terang</span>
+            <input type="checkbox" id="setLightTheme" />
+          </div>
+          <div class="setting-row">
+            <span>Versi Aplikasi</span>
+            <span class="badge">CCC v1.0.0 · Bebas Iklan</span>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn btn-sm" id="exportDataBtn" type="button" style="flex:1;">Backup JSON</button>
+            <button class="btn btn-danger btn-sm" id="resetDataBtn" type="button" style="flex:1;">Reset Semua Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ccc_app_state_v1";
+
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#818cf8"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="28" fill="url(#g)"/>
+        <circle cx="60" cy="46" r="20" fill="#0b0f19" opacity="0.85"/>
+        <path d="M26 98c4-18 18-28 34-28s30 10 34 28" fill="#0b0f19" opacity="0.85"/>
+        <text x="60" y="114" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="800" fill="#0b0f19">CCC</text>
+      </svg>
+    `);
+
+    const defaultState = {
+      avatarUrl: DEFAULT_AVATAR,
+      settings: {
+        calStartDay: 1,
+        calHighlightToday: true,
+        calMarkNotes: true,
+        clockFormat: "24",
+        clockShowSec: true,
+        clockSound: true,
+        calcDecimals: "auto",
+        calcShowExpr: true,
+        lightTheme: false,
+        aiApiKey: ""
+      },
+      notes: {}, // "YYYY-MM-DD": ["catatan 1"]
+      projects: [
+        {
+          id: "p-1",
+          name: "Persiapan Rilis APK CCC",
+          category: "Utilitas",
+          status: "Aktif",
+          tasks: [
+            { id: "t-1", text: "Uji 3 slide: Calendar, Clock, Calculator", done: true },
+            { id: "t-2", text: "Pasang foto profil kustom & cek bebas iklan", done: false },
+            { id: "t-3", text: "Build APK signed & simpan keystore", done: false }
+          ]
+        }
+      ],
+      aiChat: [
+        {
+          role: "bot",
+          text: "Halo! Asisten CCC aktif. Ketik ide projek atau tugas yang ingin dipecah jadi langkah kerja."
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => box.classList.remove("show"), 2000);
+    }
+
+    /* Apply Theme & Avatar */
+    function applyVisuals() {
+      document.body.classList.toggle("light-theme", !!state.settings.lightTheme);
+      document.getElementById("appAvatarImg").src = state.avatarUrl || DEFAULT_AVATAR;
+      document.getElementById("aiModeLabel").textContent = state.settings.aiApiKey
+        ? "API Key Tersimpan (Lokal)"
+        : "Mode Lokal (Tanpa API)";
+    }
+
+    /* Navigation UTAMA / + / PROJEK */
+    const viewUtama = document.getElementById("viewUtama");
+    const viewProjek = document.getElementById("viewProjek");
+    const navUtama = document.getElementById("navUtama");
+    const navProjek = document.getElementById("navProjek");
+
+    function switchMainTab(tab) {
+      const isUtama = tab === "utama";
+      viewUtama.classList.toggle("active", isUtama);
+      viewProjek.classList.toggle("active", !isUtama);
+      navUtama.classList.toggle("active", isUtama);
+      navProjek.classList.toggle("active", !isUtama);
+      if (!isUtama) renderProjects();
+    }
+
+    navUtama.addEventListener("click", () => switchMainTab("utama"));
+    navProjek.addEventListener("click", () => switchMainTab("projek"));
+
+    /* 3 Slides Logic */
+    const track = document.getElementById("carouselTrack");
+    const slideTabs = [...document.querySelectorAll(".slide-tab")];
+
+    function goToSlide(index) {
+      const target = track.children[index];
+      if (target) {
+        track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+      }
+      slideTabs.forEach((btn, i) => btn.classList.toggle("active", i === index));
+    }
+
+    slideTabs.forEach((btn) => {
+      btn.addEventListener("click", () => goToSlide(Number(btn.dataset.slide)));
+    });
+
+    track.addEventListener("scroll", () => {
+      const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      slideTabs.forEach((btn, i) => btn.classList.toggle("active", i === idx));
+    });
+
+    /* CALENDAR */
+    const nowInit = new Date();
+    let calYear = nowInit.getFullYear();
+    let calMonth = nowInit.getMonth();
+    let selectedDateKey = formatDateKey(nowInit);
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function renderCalendar() {
+      const startDay = Number(state.settings.calStartDay) || 0;
+      const dowNames = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      const orderedDow = [...dowNames.slice(startDay), ...dowNames.slice(0, startDay)];
+
+      document.getElementById("calDowRow").innerHTML = orderedDow
+        .map((d) => `<div class="cal-dow">${d}</div>`)
+        .join("");
+
+      const firstOfMonth = new Date(calYear, calMonth, 1);
+      const monthLabel = firstOfMonth.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+      document.getElementById("calMonthLabel").textContent = monthLabel;
+
+      const offset = (firstOfMonth.getDay() - startDay + 7) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayKey = formatDateKey(new Date());
+
+      let html = "";
+      for (let i = 0; i < offset; i++) {
+        html += `<div class="cal-day muted"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const isToday = state.settings.calHighlightToday && key === todayKey;
+        const isSel = key === selectedDateKey;
+        const hasNote = state.settings.calMarkNotes && Array.isArray(state.notes[key]) && state.notes[key].length > 0;
+        const cls = ["cal-day", isToday ? "today" : "", isSel ? "selected" : "", hasNote ? "has-note" : ""]
+          .filter(Boolean)
+          .join(" ");
+        html += `<button class="${cls}" data-date="${key}" type="button">${day}</button>`;
+      }
+
+      const grid = document.getElementById("calDaysGrid");
+      grid.innerHTML = html;
+      grid.querySelectorAll("[data-date]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedDateKey = btn.dataset.date;
+          renderCalendar();
+          renderDayNotes();
+        });
+      });
+
+      renderDayNotes();
+    }
+
+    function renderDayNotes() {
+      document.getElementById("selectedDateLabel").textContent = `Catatan: ${selectedDateKey}`;
+      const list = state.notes[selectedDateKey] || [];
+      const container = document.getElementById("dayNotesList");
+      if (!list.length) {
+        container.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Belum ada catatan di tanggal ini.</div>`;
+        return;
+      }
+      container.innerHTML = list
+        .map((txt, idx) => `
+          <div class="note-item">
+            <span>${escapeHtml(txt)}</span>
+            <button class="btn btn-danger btn-sm" data-del-note="${idx}" type="button">✕</button>
+          </div>
+        `)
+        .join("");
+
+      container.querySelectorAll("[data-del-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.delNote);
+          state.notes[selectedDateKey].splice(i, 1);
+          if (!state.notes[selectedDateKey].length) delete state.notes[selectedDateKey];
+          saveState();
+          renderCalendar();
+          showToast("Catatan dihapus");
+        });
+      });
+    }
+
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
+
+    document.getElementById("jumpTodayBtn").addEventListener("click", () => {
+      const t = new Date();
+      calYear = t.getFullYear();
+      calMonth = t.getMonth();
+      selectedDateKey = formatDateKey(t);
+      renderCalendar();
+    });
+
+    document.getElementById("addNoteBtn").addEventListener("click", () => {
+      const input = document.getElementById("newNoteInput");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.notes[selectedDateKey]) state.notes[selectedDateKey] = [];
+      state.notes[selectedDateKey].push(val);
+      input.value = "";
+      saveState();
+      renderCalendar();
+      showToast("Catatan tersimpan");
+    });
+
+    /* CLOCK, STOPWATCH & TIMER */
+    function updateLiveClock() {
+      const now = new Date();
+      const is12 = state.settings.clockFormat === "12";
+      const showSec = !!state.settings.clockShowSec;
+      document.getElementById("liveClockTime").textContent = now.toLocaleTimeString("id-ID", {
+        hour12: is12,
+        hour: "2-digit",
+        minute: "2-digit",
+        ...(showSec ? { second: "2-digit" } : {})
+      });
+      document.getElementById("liveClockDate").textContent = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+    setInterval(updateLiveClock, 500);
+    updateLiveClock();
+
+    // Sub-mode switcher
+    const modeStopwatchBtn = document.getElementById("modeStopwatchBtn");
+    const modeTimerBtn = document.getElementById("modeTimerBtn");
+    const stopwatchPanel = document.getElementById("stopwatchPanel");
+    const timerPanel = document.getElementById("timerPanel");
+
+    modeStopwatchBtn.addEventListener("click", () => {
+      modeStopwatchBtn.classList.add("active");
+      modeTimerBtn.classList.remove("active");
+      stopwatchPanel.style.display = "block";
+      timerPanel.style.display = "none";
+    });
+
+    modeTimerBtn.addEventListener("click", () => {
+      modeTimerBtn.classList.add("active");
+      modeStopwatchBtn.classList.remove("active");
+      stopwatchPanel.style.display = "none";
+      timerPanel.style.display = "block";
+    });
+
+    // Stopwatch
+    let swElapsed = 0;
+    let swInterval = null;
+    let swLaps = [];
+
+    function formatSw(ms) {
+      const totalTenths = Math.floor(ms / 100);
+      const tenths = totalTenths % 10;
+      const totalSec = Math.floor(totalTenths / 10);
+      const sec = totalSec % 60;
+      const min = Math.floor(totalSec / 60);
+      return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}.${tenths}`;
+    }
+
+    document.getElementById("swStartBtn").addEventListener("click", (e) => {
+      if (swInterval) {
+        clearInterval(swInterval);
+        swInterval = null;
+        e.target.textContent = "Lanjut";
+      } else {
+        const start = performance.now() - swElapsed;
+        swInterval = setInterval(() => {
+          swElapsed = performance.now() - start;
+          document.getElementById("swDisplay").textContent = formatSw(swElapsed);
+        }, 100);
+        e.target.textContent = "Jeda";
+      }
+    });
+
+    document.getElementById("swLapBtn").addEventListener("click", () => {
+      if (!swElapsed) return;
+      swLaps.unshift(`Lap #${swLaps.length + 1} — ${formatSw(swElapsed)}`);
+      document.getElementById("swLapList").innerHTML = swLaps.map((l) => `<div>${l}</div>`).join("");
+    });
+
+    document.getElementById("swResetBtn").addEventListener("click", () => {
+      clearInterval(swInterval);
+      swInterval = null;
+      swElapsed = 0;
+      swLaps = [];
+      document.getElementById("swDisplay").textContent = "00:00.0";
+      document.getElementById("swStartBtn").textContent = "Mulai";
+      document.getElementById("swLapList").innerHTML = "";
+    });
+
+    // Timer
+    let tmRemaining = 300;
+    let tmInterval = null;
+
+    function syncTimerFromInputs() {
+      const m = Math.max(0, Number(document.getElementById("timerMinInput").value) || 0);
+      const s = Math.min(59, Math.max(0, Number(document.getElementById("timerSecInput").value) || 0));
+      tmRemaining = m * 60 + s;
+      renderTimer();
+    }
+
+    function renderTimer() {
+      const m = Math.floor(tmRemaining / 60);
+      const s = tmRemaining % 60;
+      document.getElementById("timerDisplay").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function playBeep() {
+      if (!state.settings.clockSound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+      } catch {}
+    }
+
+    document.getElementById("timerMinInput").addEventListener("change", syncTimerFromInputs);
+    document.getElementById("timerSecInput").addEventListener("change", syncTimerFromInputs);
+
+    document.getElementById("tmStartBtn").addEventListener("click", () => {
+      if (tmInterval) return;
+      if (tmRemaining <= 0) syncTimerFromInputs();
+      if (tmRemaining <= 0) return;
+      tmInterval = setInterval(() => {
+        tmRemaining--;
+        renderTimer();
+        if (tmRemaining <= 0) {
+          clearInterval(tmInterval);
+          tmInterval = null;
+          playBeep();
+          showToast("Timer selesai!");
+        }
+      }, 1000);
+    });
+
+    document.getElementById("tmPauseBtn").addEventListener("click", () => {
+      clearInterval(tmInterval);
+      tmInterval = null;
+    });
+
+    document.getElementById("tmResetBtn").addEventListener("click", () => {
+      clearInterval(tmInterval);
+      tmInterval = null;
+      syncTimerFromInputs();
+    });
+
+    /* CALCULATOR */
+    let calcExpr = "";
+    let calcResult = "0";
+
+    function formatCalcNumber(num) {
+      if (!Number.isFinite(num)) return "Error";
+      const dec = state.settings.calcDecimals;
+      if (dec === "2") return Number(num.toFixed(2)).toString();
+      if (dec === "4") return Number(num.toFixed(4)).toString();
+      return Number(parseFloat(num.toFixed(8))).toString();
+    }
+
+    function renderCalc() {
+      document.getElementById("calcExpr").textContent = state.settings.calcShowExpr ? calcExpr : "";
+      document.getElementById("calcRes").textContent = calcResult;
+    }
+
+    function handleCalcKey(k) {
+      if (k === "C") {
+        calcExpr = "";
+        calcResult = "0";
+      } else if (k === "DEL") {
+        calcExpr = calcExpr.slice(0, -1);
+        calcResult = calcExpr || "0";
+      } else if (k === "%") {
+        const val = parseFloat(calcResult);
+        if (!Number.isNaN(val)) {
+          calcResult = formatCalcNumber(val / 100);
+          calcExpr = calcResult;
+        }
+      } else if (k === "=") {
+        try {
+          const sanitized = calcExpr.replace(/[^0-9+\-*/().]/g, "");
+          if (!sanitized) return;
+          const out = Function(`"use strict"; return (${sanitized})`)();
+          calcResult = formatCalcNumber(out);
+          calcExpr = `${sanitized} =`;
+        } catch {
+          calcResult = "Error";
+        }
+      } else {
+        if (calcExpr.endsWith("=")) calcExpr = "";
+        calcExpr += k;
+        calcResult = calcExpr;
+      }
+      renderCalc();
+    }
+
+    document.querySelectorAll("#calcPad .calc-key").forEach((btn) => {
+      btn.addEventListener("click", () => handleCalcKey(btn.dataset.k));
+    });
+
+    /* PROJECTS & ADD MODAL (+) */
+    const addProjectModal = document.getElementById("addProjectModal");
+
+    function openAddProject() {
+      addProjectModal.classList.add("open");
+      document.getElementById("projNameInput").focus();
+    }
+
+    function closeAddProject() {
+      addProjectModal.classList.remove("open");
+      document.getElementById("addProjectForm").reset();
+    }
+
+    document.getElementById("fabPlusBtn").addEventListener("click", openAddProject);
+    document.getElementById("openAddProjectFromTab").addEventListener("click", openAddProject);
+    document.getElementById("closeAddProjectModal").addEventListener("click", closeAddProject);
+    addProjectModal.addEventListener("click", (e) => {
+      if (e.target === addProjectModal) closeAddProject();
+    });
+
+    document.getElementById("addProjectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("projNameInput").value.trim();
+      if (!name) return;
+      const category = document.getElementById("projCatInput").value.trim() || "Umum";
+      const rawTasks = document.getElementById("projTasksInput").value;
+      const tasks = rawTasks
+        .split(/[\n,]+/)
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .map((text, i) => ({ id: `${Date.now()}-${i}`, text, done: false }));
+
+      state.projects.unshift({
+        id: `p-${Date.now()}`,
+        name,
+        category,
+        status: "Aktif",
+        tasks
+      });
+      saveState();
+      closeAddProject();
+      switchMainTab("projek");
+      showToast("Projek ditambahkan");
+    });
+
+    function renderProjects() {
+      const container = document.getElementById("projectsContainer");
+      if (!state.projects.length) {
+        container.innerHTML = `<div class="project-card" style="text-align:center; color:var(--text-muted);">Belum ada projek. Tekan tombol <strong>+</strong> untuk membuat projek baru.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.projects
+        .map((proj) => {
+          const total = proj.tasks.length;
+          const doneCount = proj.tasks.filter((t) => t.done).length;
+          const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+          const tasksHtml = proj.tasks
+            .map((t) => `
+              <label class="task-row">
+                <input type="checkbox" ${t.done ? "checked" : ""} data-proj="${proj.id}" data-task="${t.id}" />
+                <span class="${t.done ? "task-done" : ""}">${escapeHtml(t.text)}</span>
+              </label>
+            `)
+            .join("");
+
+          return `
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3 class="project-title">${escapeHtml(proj.name)}</h3>
+                  <small style="color:var(--text-muted);">${escapeHtml(proj.category)} · ${doneCount}/${total} tugas (${pct}%)</small>
+                </div>
+                <span class="badge">${pct === 100 && total > 0 ? "Selesai" : escapeHtml(proj.status)}</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div>${tasksHtml}</div>
+              <div style="display:flex; gap:6px; margin-top:10px;">
+                <input class="input" style="padding:7px 10px; font-size:12px;" placeholder="Tambah tugas..." data-new-task-input="${proj.id}" />
+                <button class="btn btn-sm" data-add-task-btn="${proj.id}" type="button">+</button>
+                <button class="btn btn-danger btn-sm" data-del-proj="${proj.id}" type="button">Hapus</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll('input[type="checkbox"][data-proj]').forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const p = state.projects.find((x) => x.id === cb.dataset.proj);
+          const t = p?.tasks.find((y) => y.id === cb.dataset.task);
+          if (t) {
+            t.done = cb.checked;
+            saveState();
+            renderProjects();
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-add-task-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.addTaskBtn;
+          const inp = container.querySelector(`[data-new-task-input="${pid}"]`);
+          const txt = inp?.value.trim();
+          if (!txt) return;
+          const p = state.projects.find((x) => x.id === pid);
+          if (p) {
+            p.tasks.push({ id: `t-${Date.now()}`, text: txt, done: false });
+            saveState();
+            renderProjects();
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-del-proj]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.projects = state.projects.filter((x) => x.id !== btn.dataset.delProj);
+          saveState();
+          renderProjects();
+          showToast("Projek dihapus");
+        });
+      });
+    }
+
+    /* SIDE AI DRAWER */
+    const aiDrawer = document.getElementById("aiDrawer");
+    const aiBackdrop = document.getElementById("aiBackdrop");
+
+    function setAiOpen(open) {
+      aiDrawer.classList.toggle("open", open);
+      aiBackdrop.classList.toggle("open", open);
+      if (open) renderAiMessages();
+    }
+
+    document.getElementById("openAiBtn").addEventListener("click", () => setAiOpen(true));
+    document.getElementById("closeAiBtn").addEventListener("click", () => setAiOpen(false));
+    aiBackdrop.addEventListener("click", () => setAiOpen(false));
+
+    function renderAiMessages() {
+      const box = document.getElementById("aiMessages");
+      box.innerHTML = state.aiChat
+        .map((m) => `<div class="ai-bubble ${m.role}">${escapeHtml(m.text)}</div>`)
+        .join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateLocalAiReply(prompt) {
+      return [
+        `Rencana cepat untuk "${prompt}":`,
+        "1. Tentukan target utama & batas waktu singkat",
+        "2. Pecah menjadi 3 langkah paling kecil yang bisa dikerjakan hari ini",
+        "3. Simpan sebagai projek baru lewat tombol (+) lalu cek progresnya"
+      ].join("\n");
+    }
+
+    document.getElementById("aiSendBtn").addEventListener("click", () => {
+      const inp = document.getElementById("aiPromptInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      state.aiChat.push({ role: "user", text });
+      state.aiChat.push({ role: "bot", text: generateLocalAiReply(text) });
+      inp.value = "";
+      saveState();
+      renderAiMessages();
+    });
+
+    /* SETTINGS MODAL */
+    const settingsModal = document.getElementById("settingsModal");
+
+    function syncSettingsUI() {
+      const s = state.settings;
+      document.getElementById("setCalStartDay").value = String(s.calStartDay);
+      document.getElementById("setCalHighlightToday").checked = !!s.calHighlightToday;
+      document.getElementById("setCalMarkNotes").checked = !!s.calMarkNotes;
+      document.getElementById("setClockFormat").value = s.clockFormat;
+      document.getElementById("setClockShowSec").checked = !!s.clockShowSec;
+      document.getElementById("setClockSound").checked = !!s.clockSound;
+      document.getElementById("setCalcDecimals").value = s.calcDecimals;
+      document.getElementById("setCalcShowExpr").checked = !!s.calcShowExpr;
+      document.getElementById("setLightTheme").checked = !!s.lightTheme;
+      document.getElementById("setAiApiKey").value = s.aiApiKey || "";
+    }
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      syncSettingsUI();
+      settingsModal.classList.add("open");
+    });
+
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove("open");
+    });
+
+    function bindSetting(id, key, transform = (v) => v) {
+      const el = document.getElementById(id);
+      const evt = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, () => {
+        const val = el.type === "checkbox" ? el.checked : el.value;
+        state.settings[key] = transform(val);
+        saveState();
+        applyVisuals();
+        renderCalendar();
+        updateLiveClock();
+        renderCalc();
+      });
+    }
+
+    bindSetting("setCalStartDay", "calStartDay", Number);
+    bindSetting("setCalHighlightToday", "calHighlightToday");
+    bindSetting("setCalMarkNotes", "calMarkNotes");
+    bindSetting("setClockFormat", "clockFormat");
+    bindSetting("setClockShowSec", "clockShowSec");
+    bindSetting("setClockSound", "clockSound");
+    bindSetting("setCalcDecimals", "calcDecimals");
+    bindSetting("setCalcShowExpr", "calcShowExpr");
+    bindSetting("setLightTheme", "lightTheme");
+    bindSetting("setAiApiKey", "aiApiKey");
+
+    document.getElementById("setAvatarFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.avatarUrl = reader.result;
+        saveState();
+        applyVisuals();
+        showToast("Foto profil diperbarui");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ccc-backup-${formatDateKey(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON diunduh");
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      if (!confirm("Hapus semua data & setting CCC ke awal?")) return;
+      state = structuredClone(defaultState);
+      saveState();
+      applyVisuals();
+      syncSettingsUI();
+      renderCalendar();
+      renderProjects();
+      renderCalc();
+      showToast("Data direset");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* Initial Boot */
+    applyVisuals();
+    renderCalendar();
+    renderCalc();
+    renderProjects();
+  </script>
+</body>
+</html>
